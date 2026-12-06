@@ -58,6 +58,6 @@
 
 [![Website](https://img.shields.io/badge/Website-eddogustian.com-0A66C2?style=for-the-badge&logo=googlechrome&logoColor=white)](https://eddogustian.com)
 [![X / Twitter](https://img.shields.io/badge/Twitter-@eddogustian7-000000?style=for-the-badge&logo=x&logoColor=white)](https://twitter.com/eddogustian7)
-[![Email](https://img.shields.io/badge/Email-Reach_Out-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:eddo@eddogustian.com)
+[![Email](https://img.shields.io/badge/Email-Reach_Out-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:eddogustian78@gmail.com)
 
 > 💬 *Ask me about anything — from microservices architecture, database optimization, and container orchestration to fullstack web development. I'm always happy to help!*
