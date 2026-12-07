@@ -1,0 +1,298 @@
+"use client";
+
+import * as React from "react";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+import { MessageSquare } from "lucide-react";
+import { CommandPalette } from "@/components/portfolio/command-palette";
+import { ContactIntakeForm } from "@/components/portfolio/contact-intake-form";
+import {
+  CaseStudyDetailDrawer,
+  ProductDetailDrawer,
+} from "@/components/portfolio/detail-drawers";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { localeHref, switchLocalePath, tLoc } from "@/lib/i18n-routes";
+import type {
+  CaseStudyData,
+  DynamicPortfolioPayload,
+  Locale,
+  ProductItemData,
+} from "@/types/portfolio";
+
+export function SiteChrome({
+  locale,
+  data,
+  children,
+}: {
+  locale: Locale;
+  data: DynamicPortfolioPayload;
+  children: React.ReactNode;
+}) {
+  const pathname = usePathname();
+  const router = useRouter();
+  const {
+    siteConfig,
+    products,
+    caseStudies,
+    consultationPackages,
+    experiences,
+  } = data;
+
+  const [cmdOpen, setCmdOpen] = React.useState(false);
+  const [quickModalOpen, setQuickModalOpen] = React.useState(false);
+  const [activeProduct, setActiveProduct] =
+    React.useState<ProductItemData | null>(null);
+  const [activeCaseStudy, setActiveCaseStudy] =
+    React.useState<CaseStudyData | null>(null);
+  const [emailCopied, setEmailCopied] = React.useState(false);
+
+  const copyEmail = React.useCallback(() => {
+    navigator.clipboard?.writeText(siteConfig.contactEmail).catch(() => {});
+    setEmailCopied(true);
+    setTimeout(() => setEmailCopied(false), 2000);
+  }, [siteConfig.contactEmail]);
+
+  const handleSwitchLocale = React.useCallback(
+    (target: Locale) => {
+      document.cookie = `NEXT_LOCALE=${target}; path=/; max-age=31536000; SameSite=Lax`;
+      const dest = switchLocalePath(pathname || "/", target);
+      router.push(dest);
+    },
+    [pathname, router]
+  );
+
+  React.useEffect(() => {
+    document.documentElement.lang = locale;
+  }, [locale]);
+
+  const isActiveNav = (href: string) => {
+    const localized = localeHref(href, locale);
+    return pathname === localized;
+  };
+
+  return (
+    <div className="min-h-screen flex flex-col bg-[#FAFAFA] text-[#09090B]">
+      {/* Sticky Global Navbar */}
+      <header className="sticky top-0 z-40 border-b border-zinc-200/80 bg-[#FAFAFA]/85 backdrop-blur-md">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
+          <Link
+            href={localeHref("/", locale)}
+            className="text-sm font-bold tracking-tight text-zinc-950 whitespace-nowrap"
+          >
+            {siteConfig.brandName}
+          </Link>
+
+          <nav className="hidden md:flex items-center gap-6">
+            {siteConfig.navLinks.map((nav) => {
+              const target = localeHref(nav.href, locale);
+              const active = isActiveNav(nav.href);
+              return (
+                <Link
+                  key={nav.id}
+                  href={target}
+                  className={`font-mono text-xs transition-colors ${
+                    active
+                      ? "text-zinc-950 font-semibold underline underline-offset-4"
+                      : "text-zinc-600 hover:text-zinc-950"
+                  }`}
+                >
+                  {tLoc(nav.label, locale)}
+                </Link>
+              );
+            })}
+          </nav>
+
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setCmdOpen(true)}
+              aria-label="Command Palette"
+              className="inline-flex items-center gap-1.5 rounded-md border border-zinc-200 bg-white px-2.5 py-1 text-xs text-zinc-600 hover:border-zinc-300 hover:text-zinc-950 transition-colors cursor-pointer"
+            >
+              <span className="hidden sm:inline font-mono text-[11px]">
+                {locale === "id" ? "Cari" : "Search"}
+              </span>
+              <kbd className="font-mono text-[10px] font-medium text-zinc-700 bg-zinc-100 border border-zinc-200 rounded px-1 py-0.5">
+                Ctrl K
+              </kbd>
+            </button>
+
+            <div
+              className="inline-flex items-center rounded-full border border-zinc-200 bg-white p-0.5"
+              role="group"
+              aria-label="Language switcher"
+            >
+              <button
+                type="button"
+                onClick={() => handleSwitchLocale("id")}
+                className={`px-2 py-0.5 rounded-full font-mono text-[11px] font-medium transition-colors cursor-pointer ${
+                  locale === "id"
+                    ? "bg-zinc-950 text-white"
+                    : "text-zinc-500 hover:text-zinc-950"
+                }`}
+              >
+                ID
+              </button>
+              <button
+                type="button"
+                onClick={() => handleSwitchLocale("en")}
+                className={`px-2 py-0.5 rounded-full font-mono text-[11px] font-medium transition-colors cursor-pointer ${
+                  locale === "en"
+                    ? "bg-zinc-950 text-white"
+                    : "text-zinc-500 hover:text-zinc-950"
+                }`}
+              >
+                EN
+              </button>
+            </div>
+
+            <Link
+              href={localeHref("/contact", locale)}
+              className="inline-flex items-center justify-center rounded-md bg-zinc-950 text-white hover:bg-zinc-800 h-7 px-3 text-xs font-medium transition-colors"
+            >
+              {locale === "id" ? "kontak" : "contact"}
+            </Link>
+          </div>
+        </div>
+
+        {/* Mobile sub-nav for multi-page links */}
+        <div className="md:hidden border-t border-zinc-200/60 px-4 py-2 flex items-center justify-center gap-5 overflow-x-auto">
+          {siteConfig.navLinks.map((nav) => {
+            const target = localeHref(nav.href, locale);
+            const active = isActiveNav(nav.href);
+            return (
+              <Link
+                key={nav.id}
+                href={target}
+                className={`font-mono text-xs whitespace-nowrap ${
+                  active
+                    ? "text-zinc-950 font-semibold underline underline-offset-4"
+                    : "text-zinc-500 hover:text-zinc-950"
+                }`}
+              >
+                {tLoc(nav.label, locale)}
+              </Link>
+            );
+          })}
+        </div>
+      </header>
+
+      {/* Main Content */}
+      <main className="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 pt-12 sm:pt-16 pb-20">
+        {children}
+      </main>
+
+      {/* Minimal Global Footer */}
+      <footer className="w-full max-w-4xl mx-auto px-4 sm:px-6 pb-24">
+        <div className="pt-8 border-t border-zinc-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono text-xs text-zinc-500">
+          <p>{siteConfig.footerCopyright}</p>
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+            {siteConfig.footerLinks.map((fl, idx) => (
+              <React.Fragment key={idx}>
+                <Link
+                  href={localeHref(fl.href, locale)}
+                  className="hover:text-zinc-950 transition-colors"
+                >
+                  {tLoc(fl.label, locale)}
+                </Link>
+                <span>·</span>
+              </React.Fragment>
+            ))}
+            <span>{siteConfig.releaseVersion}</span>
+            <span>·</span>
+            <span>{siteConfig.locationText}</span>
+            <span>·</span>
+            <Link
+              href="/admin"
+              className="hover:text-zinc-950 transition-colors underline underline-offset-4"
+            >
+              CMS
+            </Link>
+          </div>
+        </div>
+      </footer>
+
+      {/* Floating Quick-Action Pill */}
+      <button
+        type="button"
+        onClick={() => setQuickModalOpen(true)}
+        className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 rounded-full border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-xs font-medium text-white shadow-lg hover:bg-zinc-800 transition-all cursor-pointer"
+      >
+        <span className="h-2 w-2 rounded-full bg-[#10B981]" />
+        <MessageSquare className="w-3.5 h-3.5" />
+        <span>{tLoc(siteConfig.floatingPillText, locale)}</span>
+      </button>
+
+      {/* Quick Question Dialog */}
+      <Dialog open={quickModalOpen} onOpenChange={setQuickModalOpen}>
+        <DialogContent className="sm:max-w-md bg-white border border-zinc-200 p-6">
+          <DialogHeader>
+            <DialogTitle className="text-lg font-bold tracking-tight text-zinc-950">
+              {tLoc(siteConfig.floatingPillText, locale)}
+            </DialogTitle>
+            <DialogDescription className="text-xs text-zinc-600">
+              {locale === "id"
+                ? `Kirim pertanyaan singkat atau langsung email ke ${siteConfig.contactEmail}.`
+                : `Send a quick question or email directly at ${siteConfig.contactEmail}.`}
+            </DialogDescription>
+          </DialogHeader>
+          <ContactIntakeForm
+            locale={locale}
+            packages={consultationPackages}
+            selectedTopic="general"
+            compact
+            onSuccess={() => setTimeout(() => setQuickModalOpen(false), 1200)}
+          />
+        </DialogContent>
+      </Dialog>
+
+      {/* Slide-Over Detail Drawers */}
+      <ProductDetailDrawer
+        product={activeProduct}
+        locale={locale}
+        onClose={() => setActiveProduct(null)}
+        onDiscuss={(item) => {
+          setActiveProduct(null);
+          router.push(
+            `${localeHref("/contact", locale)}?topic=${encodeURIComponent(item.slug)}`
+          );
+        }}
+      />
+
+      <CaseStudyDetailDrawer
+        caseStudy={activeCaseStudy}
+        locale={locale}
+        onClose={() => setActiveCaseStudy(null)}
+        onInquire={(cs) => {
+          setActiveCaseStudy(null);
+          router.push(
+            `${localeHref("/contact", locale)}?topic=${encodeURIComponent(cs.slug)}`
+          );
+        }}
+      />
+
+      {/* Ctrl+K Command Palette */}
+      <CommandPalette
+        open={cmdOpen}
+        onOpenChange={setCmdOpen}
+        locale={locale}
+        siteConfig={siteConfig}
+        products={products}
+        caseStudies={caseStudies}
+        consultationPackages={consultationPackages}
+        experiences={experiences}
+        onSelectProduct={(item) => setActiveProduct(item)}
+        onSelectCaseStudy={(cs) => setActiveCaseStudy(cs)}
+        onCopyEmail={copyEmail}
+        emailCopied={emailCopied}
+        onSwitchLocale={handleSwitchLocale}
+      />
+    </div>
+  );
+}

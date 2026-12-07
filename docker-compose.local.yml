@@ -1,0 +1,40 @@
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: portfolio_local_db
+    restart: unless-stopped
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: portfolio_user
+      POSTGRES_PASSWORD: portfolio_local_password
+      POSTGRES_DB: portfolio_dev
+    volumes:
+      - local_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U portfolio_user -d portfolio_dev"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  web:
+    image: node:22-alpine
+    container_name: portfolio_local_web
+    working_dir: /app
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env.local
+    environment:
+      DATABASE_URL: postgresql://portfolio_user:portfolio_local_password@db:5432/portfolio_dev?schema=public
+      WATCHPACK_POLLING: "true"
+      AUTH_TRUST_HOST: "true"
+    volumes:
+      - .:/app
+    command: sh -c "npx prisma generate && npm run dev"
+
+volumes:
+  local_postgres_data:
