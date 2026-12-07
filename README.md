@@ -8,12 +8,12 @@ Platform **Personal Branding, Katalog Produk & Konsultasi 1-on-1** bergaya **Edi
 
 ```text
                         ┌────────────────────────────────────┐
-                        │        NGINX Reverse Proxy         │
-                        │   (TLS, Gzip, Static Cache, 80/443)│
+                        │     Traefik v3.7 Reverse Proxy     │
+                        │  (Shared VPS: TLS le, web network) │
                         └─────────────────┬──────────────────┘
                                           │
                         ┌─────────────────▼──────────────────┐
-                        │   Next.js 16.5 (Standalone App)    │
+                        │   Next.js 16.5 (eddogustian_app)   │
                         │                                    │
                         │  • src/proxy.ts (/id/* -> 301 /*)  │
                         │  • Public Pages (/ & /en/*)        │
@@ -23,8 +23,8 @@ Platform **Personal Branding, Katalog Produk & Konsultasi 1-on-1** bergaya **Edi
                         └────────┬─────────────────┬─────────┘
                                  │                 │
                 ┌────────────────▼───┐        ┌────▼─────────────────┐
-                │   PostgreSQL 17    │        │    External APIs     │
-                │  (Prisma 7 + pg)   │        │ • GitHub OAuth       │
+                │ Shared PostgreSQL  │        │    External APIs     │
+                │ ("postgres" @ web) │        │ • GitHub OAuth       │
                 │  7 Core Models     │        │ • Resend Email API   │
                 └────────────────────┘        └──────────────────────┘
 ```
@@ -63,7 +63,7 @@ Platform **Personal Branding, Katalog Produk & Konsultasi 1-on-1** bergaya **Edi
 - **Command Palette (`Ctrl + K` / `Cmd + K`):** Pencarian cepat terindeks untuk seluruh halaman, produk, paket konsultasi, pengalaman resume, studi kasus, serta aksi cepat (Salin Email, Switch `ID`/`EN`, Unduh CV PDF, akses `/admin`).
 - **Slide-Over Detail Drawers:** Panel samping untuk membaca detail lengkap produk (deliverables, stack, harga) maupun studi kasus kerangka **C-A-D-R** (*Context, Architectural Decisions, Execution, Results*).
 - **Floating Quick-Action Pill:** Tombol melayang di kanan bawah (*"Hai! Mau tanya apa?"*) untuk mengirim pertanyaan singkat dari halaman mana pun.
-- **Healthcheck Endpoint (`/api/health`):** Menguji koneksi live ke PostgreSQL (`SELECT 1`) untuk Docker & NGINX healthcheck.
+- **Healthcheck Endpoint (`/api/health`):** Menguji koneksi live ke PostgreSQL (`SELECT 1`) untuk Docker & Traefik healthcheck.
 
 ### Admin CMS 5-Tab (`/admin`)
 1. **Produk & Layanan:** CRUD `ProductItem` (`SERVICE`, `SAAS`, `TEMPLATE`, `OPEN_SOURCE`), toggle `Unggulan Home`, serta sub-tab CRUD `CaseStudy` (C-A-D-R).
@@ -90,9 +90,9 @@ Platform **Personal Branding, Katalog Produk & Konsultasi 1-on-1** bergaya **Edi
 | **Authentication** | `next-auth` (Auth.js v5) | `^5.0.0-beta.32` | Autentikasi GitHub OAuth dengan proteksi whitelist admin (`ADMIN_GITHUB_ID` / `ADMIN_GITHUB_EMAIL`). |
 | **Validation** | `zod` | `^4.6.7` | Validasi input formulir intake publik di Server Action sebelum masuk database. |
 | **Transactional Email** | `resend` | `^6.42.0` | Pengiriman notifikasi lead baru dan balasan email langsung dari `/admin`. |
-| **Containerization** | Docker & Docker Compose | `node:22-alpine`, `postgres:17-alpine`, `nginx:1.27-alpine` | Lingkungan lokal terisolasi dan image multi-stage produksi yang ringan. |
-| **Reverse Proxy** | NGINX | `1.27-alpine` | Terminasi HTTP/HTTPS (siap Certbot), gzip compression, security headers, dan caching aset `/_next/static/`. |
-| **CI/CD & Backup** | GitLab CI/CD (`.gitlab-ci.yml`) & `scripts/backup-db.sh` | — | Pipeline otomatis `validate` → `build` → `deploy` SSH ke VPS Ubuntu serta backup `pg_dump` terkompresi dengan retensi 14 hari. |
+| **Containerization** | Docker & Docker Compose | `node:22-alpine`, `postgres:17-alpine` (lokal) | Lingkungan lokal terisolasi dan image multi-stage produksi yang ringan. |
+| **Reverse Proxy** | Traefik (Shared VPS Infra) | `traefik:v3.7` | Terminasi HTTPS otomatis (`certresolver=le`, entrypoint `websecure`) via label Docker pada network eksternal `web`. |
+| **CI/CD & Backup** | GitLab CI/CD (`.gitlab-ci.yml`), `deploy.sh`, `scripts/` | — | Pipeline `code-analysis` → `build` → `deploy` SSH zero-downtime + migrasi Prisma + backup `pg_dump` dari container `postgres` shared. |
 
 ---
 
@@ -111,15 +111,19 @@ Platform **Personal Branding, Katalog Produk & Konsultasi 1-on-1** bergaya **Edi
 ## 5. Struktur Direktori Utama
 
 ```text
-├── .gitlab-ci.yml                 # Pipeline CI/CD (validate, docker build, SSH deploy)
+├── .env.example                   # Template environment lokal (.env.local)
+├── .env.production.example        # Template environment produksi (VPS .env)
+├── .gitlab-ci.yml                 # Pipeline CI/CD (code-analysis, build, deploy)
 ├── .npmrc                         # legacy-peer-deps=true untuk kompatibilitas React 19
-├── Dockerfile                     # Multi-stage standalone Next.js build
+├── Dockerfile                     # Multi-stage standalone Next.js build + Prisma CLI
+├── deploy.sh                      # Zero-downtime rollout + migrasi Prisma + healthcheck
 ├── docker-compose.local.yml       # Stack lokal (postgres:17-alpine + node:22-alpine)
-├── docker-compose.prod.yml        # Stack produksi (db + web + nginx)
+├── docker-compose.prod.yml        # Stack produksi (app -> network "web" Traefik + shared postgres)
 ├── next.config.ts                 # output: "standalone", cacheComponents, partialPrefetching
 ├── prisma.config.ts               # Konfigurasi Prisma 7 (schema, migrations, seed, env)
-├── nginx/default.conf             # Reverse proxy NGINX + header keamanan + caching
-├── scripts/backup-db.sh           # Skrip pg_dump harian dengan retensi 14 hari
+├── scripts/
+│   ├── backup-db.sh               # Skrip pg_dump dari shared container "postgres" (retensi 14 hari)
+│   └── init-prod-db.sql           # SQL inisialisasi user & DB khusus di shared Postgres VPS
 ├── public/Eddo'sCV.pdf            # File CV PDF yang diunduh dari halaman /resume
 ├── prisma/
 │   ├── schema.prisma              # 7 model PostgreSQL
@@ -199,17 +203,39 @@ Akses aplikasi secara lokal:
 
 ---
 
-## 7. Production Deployment (GitLab CI/CD + Ubuntu VPS)
+## 7. Production Deployment (Shared Postgres + Traefik v3.7 + GitLab CI/CD)
 
-1. **Siapkan Server VPS Ubuntu:**
-   - Pasang Docker & Docker Compose plugin.
-   - Salin `docker-compose.prod.yml`, `nginx/default.conf`, dan `scripts/backup-db.sh` ke direktori deploy (mis. `/opt/eddogustian`).
-   - Buat `.env.production` di server dengan `DATABASE_URL`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB`, `NEXT_PUBLIC_SITE_URL`, kredensial GitHub OAuth produksi, dan `RESEND_API_KEY`.
-2. **Konfigurasi GitLab CI/CD Variables:**
-   - `VPS_HOST`, `VPS_USER`, `VPS_DEPLOY_DIR`, `SSH_PRIVATE_KEY` (pipeline otomatis menjalankan tahap `validate` → `build` Docker image → `deploy` manual via SSH + `npx prisma migrate deploy`).
-3. **SSL/TLS & Backup Otomatis:**
-   - Provision sertifikat TLS via Certbot pada `./certbot` lalu aktifkan blok `server { listen 443 ssl http2; ... }` di `nginx/default.conf`.
-   - Daftarkan cron harian di VPS untuk menjalankan backup database:
-     ```cron
-     0 2 * * * cd /opt/eddogustian && ./scripts/backup-db.sh >> /var/log/portfolio-backup.log 2>&1
-     ```
+Arsitektur produksi mengikuti setup infrastruktur shared VPS (`/project/server-infrastructure`):
+- **Reverse Proxy:** Container `traefik:v3.7` pada external network `web` (TLS Let's Encrypt resolver `le`, redirect HTTP `:80` → HTTPS `:443`).
+- **Database:** Shared container `postgres` yang terhubung ke network `web` (hostname internal `postgres:5432`).
+
+### 1. Provisioning Database di Shared PostgreSQL (Sekali Saja)
+Buat user dan database khusus untuk proyek ini di container `postgres` yang sudah berjalan:
+```bash
+# Edit password di scripts/init-prod-db.sql terlebih dahulu, lalu jalankan:
+docker exec -i postgres psql -U postgres < scripts/init-prod-db.sql
+```
+
+### 2. Siapkan Direktori & `.env` Produksi di VPS
+- Salin `.env.production.example` menjadi `.env` di direktori deploy (mis. `/srv/apps/eddogustian/.env`), atau simpan sebagai GitLab CI **File Variable** bernama `ENV_PRODUCTION`.
+- Pastikan `DATABASE_URL` mengarah ke hostname **`postgres:5432`** (bukan `localhost` atau `db`):
+  ```env
+  DATABASE_URL=postgresql://eddogustian_user:PASSWORD_KUAT@postgres:5432/eddogustian_prod?schema=public
+  ```
+
+### 3. Variabel GitLab CI/CD
+Daftarkan di **Settings → CI/CD → Variables**:
+- `SERVER_HOST`, `SERVER_PORT` (opsional, default `22`), `SERVER_USERNAME`, `SERVER_SSH_KEY` (masked), `VPS_DEPLOY_DIR` (mis. `/srv/apps/eddogustian`)
+- `ENV_PRODUCTION` (tipe **File** berisi konfigurasi `.env` produksi)
+- `DEPLOY_REGISTRY_USER` & `DEPLOY_REGISTRY_PASSWORD` (GitLab Deploy Token `read_registry`)
+
+### 4. Zero-Downtime Rollout & Backup Otomatis
+- Pipeline `.gitlab-ci.yml` menjalankan `code-analysis` (`prisma generate`, `tsc --noEmit`, `lint`, `build`) → `build-production-image` → `deploy_production` (menjalankan `deploy.sh` yang melakukan pull image, `npx prisma migrate deploy`, rolling update `app`, verifikasi `/api/health`, dan prune image lama).
+- Jika melakukan seed data awal pertama kali di produksi:
+  ```bash
+  docker compose -f docker-compose.prod.yml exec app npx prisma db seed
+  ```
+- Daftarkan cron harian di VPS untuk backup database terkompresi (retensi 14 hari):
+  ```cron
+  0 2 * * * cd /srv/apps/eddogustian && ./scripts/backup-db.sh >> /var/log/eddogustian-backup.log 2>&1
+  ```

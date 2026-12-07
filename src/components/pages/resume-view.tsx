@@ -66,7 +66,7 @@ export function ResumeView({
           </a>
           <span className="rounded-md border border-zinc-200 bg-white px-3 py-1.5 font-mono text-xs text-zinc-700">
             <span className="text-zinc-400 mr-1.5">SITE:</span>
-            eddogustian.com
+            eddogustian.kanandigital.com
           </span>
         </div>
       </section>

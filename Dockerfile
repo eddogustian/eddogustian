@@ -22,8 +22,11 @@ ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
 ENV PORT=3000
 ENV HOSTNAME="0.0.0.0"
+ENV NODE_PATH=/usr/local/lib/node_modules
 
-RUN addgroup --system --gid 1001 nodejs \
+RUN apk add --no-cache wget \
+  && npm install -g prisma@^7.10.1 tsx@^4.23.15 \
+  && addgroup --system --gid 1001 nodejs \
   && adduser --system --uid 1001 nextjs
 
 COPY --from=builder /app/public ./public
