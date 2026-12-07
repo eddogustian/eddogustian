@@ -67,11 +67,13 @@ try {
   fs.writeFileSync(path.join(outDir, ".nojekyll"), "");
 
   // Clean fallback redirect for legacy /id path on GitHub Pages
+  const basePath = process.env.PAGES_BASE_PATH || "";
+  const targetHome = `${basePath}/`;
   const idDir = path.join(outDir, "id");
   fs.mkdirSync(idDir, { recursive: true });
   fs.writeFileSync(
     path.join(idDir, "index.html"),
-    `<!doctype html><html lang="id"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=/"><link rel="canonical" href="https://eddogustian.github.io/"><title>Redirecting...</title></head><body><script>window.location.replace("/");</script></body></html>\n`
+    `<!doctype html><html lang="id"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=${targetHome}"><link rel="canonical" href="${env.NEXT_PUBLIC_SITE_URL}/"><title>Redirecting...</title></head><body><script>window.location.replace("${targetHome}");</script></body></html>\n`
   );
 
   console.log("[gh-pages] Static export ready in ./out");

@@ -35,7 +35,7 @@ validate-app:
     - npm run build
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
-    - if: $CI_COMMIT_BRANCH == "main"
+    - if: $CI_COMMIT_BRANCH == "main" || $CI_COMMIT_BRANCH == "master"
 
 # =============================================================================
 # STAGE 2: Multi-Stage Docker Build & Push to GitLab Registry
@@ -60,7 +60,7 @@ build-production-image:
     - docker push "$IMAGE_NAME:$CI_COMMIT_SHORT_SHA"
     - docker push "$IMAGE_NAME:latest"
   rules:
-    - if: $CI_COMMIT_BRANCH == "main"
+    - if: $CI_COMMIT_BRANCH == "main" || $CI_COMMIT_BRANCH == "master"
 
 # =============================================================================
 # STAGE 3: Deploy to Ubuntu VPS (Traefik + Shared Postgres on "web" network)
@@ -72,7 +72,7 @@ deploy_production:
     name: production
     url: https://eddogustian.kanandigital.com
   rules:
-    - if: $CI_COMMIT_BRANCH == "main"
+    - if: $CI_COMMIT_BRANCH == "main" || $CI_COMMIT_BRANCH == "master"
   when: manual
   before_script:
     - apk add --no-cache openssh-client

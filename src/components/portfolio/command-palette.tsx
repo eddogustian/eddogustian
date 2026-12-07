@@ -184,7 +184,10 @@ export function CommandPalette({
             <CommandItem
               onSelect={() => {
                 onOpenChange(false);
-                window.open(siteConfig.resumePdfUrl, "_blank", "noopener,noreferrer");
+                const pdfUrl = siteConfig.resumePdfUrl.startsWith("/")
+                  ? `${process.env.NEXT_PUBLIC_BASE_PATH || ""}${siteConfig.resumePdfUrl}`
+                  : siteConfig.resumePdfUrl;
+                window.open(pdfUrl, "_blank", "noopener,noreferrer");
               }}
             >
               <FileText className="w-4 h-4 text-zinc-500" />

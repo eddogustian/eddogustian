@@ -40,7 +40,11 @@ export function ResumeView({
           </div>
 
           <a
-            href={siteConfig.resumePdfUrl}
+            href={
+              siteConfig.resumePdfUrl.startsWith("/")
+                ? `${process.env.NEXT_PUBLIC_BASE_PATH || ""}${siteConfig.resumePdfUrl}`
+                : siteConfig.resumePdfUrl
+            }
             download
             target="_blank"
             rel="noopener noreferrer"
