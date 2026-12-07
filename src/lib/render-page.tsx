@@ -126,7 +126,7 @@ export async function renderPortfolioPage(kind: PageKind, locale: Locale) {
           email: `mailto:${siteConfig.contactEmail}`,
           address: {
             "@type": "PostalAddress",
-            addressLocality: siteConfig.locationText,
+            addressLocality: pickLocale(siteConfig.locationText, locale),
           },
           sameAs: siteConfig.socials.map((s) => s.url),
           knowsAbout: siteConfig.coreStack,

@@ -102,7 +102,10 @@ function mapSiteConfig(
     footerLinks:
       (row.footerLinks as unknown as FooterLinkItem[]) ?? fb.footerLinks,
     releaseVersion: row.releaseVersion || fb.releaseVersion,
-    locationText: row.locationText || fb.locationText,
+    locationText:
+      typeof row.locationText === "string"
+        ? fb.locationText
+        : ((row.locationText as LocalizedText) ?? fb.locationText),
   };
 }
 

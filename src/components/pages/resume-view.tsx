@@ -55,7 +55,7 @@ export function ResumeView({
         <div className="flex flex-wrap items-center gap-3 pt-1">
           <span className="rounded-md border border-zinc-200 bg-white px-3 py-1.5 font-mono text-xs text-zinc-700">
             <span className="text-zinc-400 mr-1.5">BASED:</span>
-            {siteConfig.locationText}
+            {tLoc(siteConfig.locationText, locale)}
           </span>
           <a
             href={`mailto:${siteConfig.contactEmail}`}
@@ -157,7 +157,9 @@ export function ResumeView({
                     {tLoc(exp.period, locale)}
                   </p>
                   <p className="font-mono text-[11px] text-zinc-500">
-                    {exp.location}
+                    {locale === "en"
+                      ? exp.location.replace(/Kota Bekasi/gi, "Bekasi City")
+                      : exp.location.replace(/Bekasi City/gi, "Kota Bekasi")}
                   </p>
                 </div>
               </div>

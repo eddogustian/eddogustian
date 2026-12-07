@@ -84,7 +84,7 @@ async function main() {
       footerCopyright: siteConfig.footerCopyright,
       footerLinks: siteConfig.footerLinks as object[],
       releaseVersion: siteConfig.releaseVersion,
-      locationText: siteConfig.locationText,
+      locationText: siteConfig.locationText as object,
     },
     create: {
       id: "default",
@@ -118,7 +118,7 @@ async function main() {
       footerCopyright: siteConfig.footerCopyright,
       footerLinks: siteConfig.footerLinks as object[],
       releaseVersion: siteConfig.releaseVersion,
-      locationText: siteConfig.locationText,
+      locationText: siteConfig.locationText as object,
     },
   });
 

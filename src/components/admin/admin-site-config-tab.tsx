@@ -755,9 +755,25 @@ export function AdminSiteConfigTab({
             className="h-8 text-xs font-mono"
           />
           <Input
-            placeholder="Location (Bekasi, ID)"
-            value={cfg.locationText}
-            onChange={(e) => setCfg({ ...cfg, locationText: e.target.value })}
+            placeholder="Location ID (Kota Bekasi)"
+            value={cfg.locationText.id}
+            onChange={(e) =>
+              setCfg({
+                ...cfg,
+                locationText: { ...cfg.locationText, id: e.target.value },
+              })
+            }
+            className="h-8 text-xs font-mono"
+          />
+          <Input
+            placeholder="Location EN (Bekasi City)"
+            value={cfg.locationText.en}
+            onChange={(e) =>
+              setCfg({
+                ...cfg,
+                locationText: { ...cfg.locationText, en: e.target.value },
+              })
+            }
             className="h-8 text-xs font-mono"
           />
         </div>

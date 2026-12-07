@@ -51,7 +51,7 @@ model SiteConfig {
   footerCopyright         String
   footerLinks             Json
   releaseVersion          String
-  locationText            String
+  locationText            Json
   updatedAt               DateTime @updatedAt
 }
 

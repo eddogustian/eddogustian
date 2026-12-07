@@ -563,7 +563,7 @@ export const PORTFOLIO_DATA: {
       { label: { id: "Ketentuan", en: "Terms" }, href: "/terms" },
     ],
     releaseVersion: "v2026.12",
-    locationText: "Bekasi, ID",
+    locationText: { id: "Kota Bekasi", en: "Bekasi City" },
   },
 
   products: [

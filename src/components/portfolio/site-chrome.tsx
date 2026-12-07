@@ -206,14 +206,7 @@ export function SiteChrome({
             ))}
             <span>{siteConfig.releaseVersion}</span>
             <span>·</span>
-            <span>{siteConfig.locationText}</span>
-            <span>·</span>
-            <Link
-              href="/admin"
-              className="hover:text-zinc-950 transition-colors underline underline-offset-4"
-            >
-              CMS
-            </Link>
+            <span>{tLoc(siteConfig.locationText, locale)}</span>
           </div>
         </div>
       </footer>

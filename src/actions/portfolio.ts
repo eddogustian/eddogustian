@@ -189,7 +189,7 @@ export async function updateSiteConfigAction(
       footerCopyright: payload.footerCopyright,
       footerLinks: payload.footerLinks as object[],
       releaseVersion: payload.releaseVersion,
-      locationText: payload.locationText,
+      locationText: payload.locationText as object,
     };
 
     await prisma.siteConfig.upsert({

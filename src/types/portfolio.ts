@@ -146,7 +146,7 @@ export interface SiteConfigData {
   footerCopyright: string;
   footerLinks: FooterLinkItem[];
   releaseVersion: string;
-  locationText: string;
+  locationText: LocalizedText;
 }
 
 export interface ProductItemData {
