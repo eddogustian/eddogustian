@@ -197,7 +197,15 @@ export function CommandPalette({
             <CommandItem
               onSelect={() => {
                 onOpenChange(false);
-                router.push("/admin");
+                if (process.env.NEXT_PUBLIC_STATIC_EXPORT === "true") {
+                  window.open(
+                    "https://eddogustian.kanandigital.com/admin",
+                    "_blank",
+                    "noopener,noreferrer"
+                  );
+                } else {
+                  router.push("/admin");
+                }
               }}
             >
               <Lock className="w-4 h-4 text-zinc-500" />

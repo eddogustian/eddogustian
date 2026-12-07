@@ -124,6 +124,9 @@ Platform **Personal Branding, Katalog Produk & Konsultasi 1-on-1** bergaya **Edi
 ├── scripts/
 │   ├── backup-db.sh               # Skrip pg_dump dari shared container "postgres" (retensi 14 hari)
 │   └── init-prod-db.sql           # SQL inisialisasi user & DB khusus di shared Postgres VPS
+├── .github/workflows/
+│   └── deploy-pages.yml           # GitHub Actions deploy mirror statis ke eddogustian.github.io
+├── scripts/build-gh-pages.mjs     # Static export Next.js (output: "export") ke ./out
 ├── public/Eddo'sCV.pdf            # File CV PDF yang diunduh dari halaman /resume
 ├── prisma/
 │   ├── schema.prisma              # 7 model PostgreSQL
@@ -239,3 +242,16 @@ Daftarkan di **Settings → CI/CD → Variables**:
   ```cron
   0 2 * * * cd /srv/apps/eddogustian && ./scripts/backup-db.sh >> /var/log/eddogustian-backup.log 2>&1
   ```
+
+---
+
+## 8. GitHub Pages Mirror (`https://eddogustian.github.io/`)
+
+Repository ini mendukung **dua target deployment dari satu codebase UI yang sama**:
+1. **Production Full-Stack VPS (`https://eddogustian.kanandigital.com`):** Next.js `standalone` + PostgreSQL + `/admin` CMS.
+2. **GitHub Pages Static Mirror (`https://eddogustian.github.io/`):** Next.js `output: "export"` via [`.github/workflows/deploy-pages.yml`](file:///project/eddogustian/.github/workflows/deploy-pages.yml) dan [`scripts/build-gh-pages.mjs`](file:///project/eddogustian/scripts/build-gh-pages.mjs).
+
+### Cara Kerja Mirror
+- Saat `npm run build:pages` dijalankan (oleh GitHub Actions pada setiap push ke `main`), [`next.config.ts`](file:///project/eddogustian/next.config.ts) beralih ke `output: "export"`, `trailingSlash: true`, `images: { unoptimized: true }` dan merender seluruh 14 rute publik (`/`, `/products`, `/konsultasi`, `/resume`, `/contact`, `/privacy`, `/terms`, `/en/*`) + `Eddo'sCV.pdf` + `.nojekyll` ke `./out`.
+- Form kontak pada GitHub Pages mengirim payload melalui endpoint CORS-enabled `POST https://eddogustian.kanandigital.com/api/inquiries` ([`src/app/api/inquiries/route.ts`](file:///project/eddogustian/src/app/api/inquiries/route.ts)) agar tetap masuk ke PostgreSQL & Resend VPS.
+- Aktifkan di GitHub: **Repository Settings → Pages → Build and deployment → Source: `GitHub Actions`**.

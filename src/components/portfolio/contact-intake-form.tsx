@@ -2,7 +2,6 @@
 
 import * as React from "react";
 import { CheckCircle2, Loader2, Send } from "lucide-react";
-import { submitInquiryLeadAction } from "@/actions/portfolio";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -17,6 +16,8 @@ interface ContactIntakeFormProps {
   onSuccess?: () => void;
   compact?: boolean;
 }
+
+const DEFAULT_PROD_API = "https://eddogustian.kanandigital.com/api/inquiries";
 
 export function ContactIntakeForm({
   locale,
@@ -59,38 +60,58 @@ export function ContactIntakeForm({
     setSubmitting(true);
     setFeedback(null);
 
-    const res = await submitInquiryLeadAction({
-      name,
-      email,
-      company,
-      topic,
-      packageSlug,
-      budget,
-      message,
-      locale,
-    });
+    const endpoint =
+      process.env.NEXT_PUBLIC_STATIC_EXPORT === "true"
+        ? process.env.NEXT_PUBLIC_INQUIRY_API_URL || DEFAULT_PROD_API
+        : "/api/inquiries";
 
-    setSubmitting(false);
-    setFeedback(res);
+    try {
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name,
+          email,
+          company,
+          topic,
+          packageSlug,
+          budget,
+          message,
+          locale,
+        }),
+      });
 
-    if (res.ok) {
-      setName("");
-      setEmail("");
-      setCompany("");
-      setBudget("");
-      setMessage("");
-      onSuccess?.();
+      const res = (await response.json()) as { ok: boolean; message: string };
+      setSubmitting(false);
+      setFeedback(res);
+
+      if (res.ok) {
+        setName("");
+        setEmail("");
+        setCompany("");
+        setBudget("");
+        setMessage("");
+        onSuccess?.();
+      }
+    } catch {
+      setSubmitting(false);
+      setFeedback({
+        ok: false,
+        message:
+          locale === "id"
+            ? "Koneksi ke server gagal. Silakan kirim langsung via email hi@eddogustian.com."
+            : "Network error reaching server. Please email hi@eddogustian.com directly.",
+      });
     }
   };
 
   const topics = [
     {
       value: "consulting",
-      label: locale === "id" ? "Konsultasi Arsitektur / Proyek" : "Architecture / Project Consulting",
-    },
-    {
-      value: "training",
-      label: locale === "id" ? "In-House Training / Workshop" : "In-House Training / Workshop",
+      label:
+        locale === "id"
+          ? "Konsultasi Arsitektur / Proyek"
+          : "Architecture / Project Consulting",
     },
     {
       value: "1-on-1",
@@ -98,7 +119,10 @@ export function ContactIntakeForm({
     },
     {
       value: "product",
-      label: locale === "id" ? "Kelas / Boilerplate / Produk" : "Courses / Boilerplates / Products",
+      label:
+        locale === "id"
+          ? "Layanan / Boilerplate / Produk"
+          : "Services / Boilerplates / Products",
     },
     {
       value: "general",
@@ -108,7 +132,11 @@ export function ContactIntakeForm({
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
-      <div className={compact ? "space-y-3" : "grid grid-cols-1 sm:grid-cols-2 gap-3"}>
+      <div
+        className={
+          compact ? "space-y-3" : "grid grid-cols-1 sm:grid-cols-2 gap-3"
+        }
+      >
         <div className="space-y-1.5">
           <label className="block font-mono text-[11px] uppercase tracking-wider text-zinc-500">
             {locale === "id" ? "Nama *" : "Name *"}
@@ -117,7 +145,9 @@ export function ContactIntakeForm({
             required
             value={name}
             onChange={(e) => setName(e.target.value)}
-            placeholder={locale === "id" ? "Nama lengkap Anda" : "Your full name"}
+            placeholder={
+              locale === "id" ? "Nama lengkap Anda" : "Your full name"
+            }
             className="bg-white border-zinc-200 h-10 text-sm"
           />
         </div>
@@ -158,14 +188,22 @@ export function ContactIntakeForm({
             <Input
               value={budget}
               onChange={(e) => setBudget(e.target.value)}
-              placeholder={locale === "id" ? "Misal: Rp 15jt - 30jt / By Request" : "e.g. $1k - $5k / By Request"}
+              placeholder={
+                locale === "id"
+                  ? "Misal: Rp 15jt - 30jt / By Request"
+                  : "e.g. $1k - $5k / By Request"
+              }
               className="bg-white border-zinc-200 h-10 text-sm"
             />
           </div>
         </div>
       )}
 
-      <div className={compact ? "space-y-3" : "grid grid-cols-1 sm:grid-cols-2 gap-3"}>
+      <div
+        className={
+          compact ? "space-y-3" : "grid grid-cols-1 sm:grid-cols-2 gap-3"
+        }
+      >
         <div className="space-y-1.5">
           <label className="block font-mono text-[11px] uppercase tracking-wider text-zinc-500">
             {locale === "id" ? "Topik" : "Topic"}
@@ -186,7 +224,9 @@ export function ContactIntakeForm({
         {!compact && packages.length > 0 && (
           <div className="space-y-1.5">
             <label className="block font-mono text-[11px] uppercase tracking-wider text-zinc-500">
-              {locale === "id" ? "Paket 1-on-1 (Opsional)" : "1-on-1 Package (Optional)"}
+              {locale === "id"
+                ? "Paket 1-on-1 (Opsional)"
+                : "1-on-1 Package (Optional)"}
             </label>
             <select
               value={packageSlug}
@@ -194,7 +234,9 @@ export function ContactIntakeForm({
               className="w-full h-10 rounded-lg border border-zinc-200 bg-white px-3 text-sm text-zinc-900 outline-none focus:border-zinc-400"
             >
               <option value="">
-                {locale === "id" ? "— Tidak memilih paket —" : "— None selected —"}
+                {locale === "id"
+                  ? "— Tidak memilih paket —"
+                  : "— None selected —"}
               </option>
               {packages.map((pkg) => (
                 <option key={pkg.id} value={pkg.slug}>

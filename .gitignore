@@ -19,6 +19,7 @@
 /build
 /.turbo/
 /cache/
+/.gh-pages-tmp/
 
 # misc & OS
 .DS_Store

@@ -275,6 +275,12 @@ const getCachedPublicPortfolio = unstable_cache(
 export async function getDynamicPortfolioData(
   _locale: Locale
 ): Promise<DynamicPortfolioPayload> {
+  if (process.env.STATIC_EXPORT === "true") {
+    return {
+      ...PORTFOLIO_DATA,
+      source: "fallback",
+    };
+  }
   return getCachedPublicPortfolio();
 }
 
