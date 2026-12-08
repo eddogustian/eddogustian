@@ -20,8 +20,8 @@ set +a
 
 export APP_NAME="${APP_NAME:-eddogustian}"
 export APP_DOMAIN="${APP_DOMAIN:-eddogustian.kanandigital.com}"
-export CI_REGISTRY_IMAGE="${CI_REGISTRY_IMAGE:-eddogustian/hub}"
-export APP_IMAGE_TAG="${APP_IMAGE_TAG:-${CI_COMMIT_SHORT_SHA:-latest}}"
+export CI_REGISTRY_IMAGE="${CI_REGISTRY_IMAGE:-kanandigital/eddogustian}"
+export APP_IMAGE_TAG="${APP_IMAGE_TAG:-${CI_COMMIT_SHORT_SHA:-prod}}"
 
 APP_SERVICE="app"
 APP_CONTAINER="${APP_NAME}_app"

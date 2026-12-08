@@ -229,13 +229,34 @@ docker exec -i postgres psql -U postgres < scripts/init-prod-db.sql
   DATABASE_URL=postgresql://eddogustian_user:PASSWORD_KUAT@postgres:5432/eddogustian_prod?schema=public
   ```
 
-### 3. Variabel GitLab CI/CD
+### 3. Build & Push Image ke Docker Hub (Manual dari Mesin Build)
+Jika deploy langsung via Docker Hub (`kanandigital/eddogustian`) tanpa GitLab CI runner:
+```bash
+# 1. Build (disertai tag versi & alias prod/latest)
+docker build -f Dockerfile \
+  -t kanandigital/eddogustian:1.0.0-prod \
+  -t kanandigital/eddogustian:latest \
+  -t kanandigital/eddogustian:prod .
+
+# 2. Login & Push ke Docker Hub
+docker login
+docker push kanandigital/eddogustian:1.0.0-prod
+docker push kanandigital/eddogustian:prod
+docker push kanandigital/eddogustian:latest
+
+# 3. Update & Uji di VPS (di direktori /srv/apps/eddogustian)
+docker compose -f docker-compose.prod.yml pull app
+docker compose -f docker-compose.prod.yml run --rm --no-deps app npx prisma migrate deploy
+docker compose -f docker-compose.prod.yml up -d
+```
+
+### 4. Variabel GitLab CI/CD (Opsional Otomatis)
 Daftarkan di **Settings → CI/CD → Variables**:
 - `SERVER_HOST`, `SERVER_PORT` (opsional, default `22`), `SERVER_USERNAME`, `SERVER_SSH_KEY` (masked), `VPS_DEPLOY_DIR` (mis. `/srv/apps/eddogustian`)
 - `ENV_PRODUCTION` (tipe **File** berisi konfigurasi `.env` produksi)
 - `DEPLOY_REGISTRY_USER` & `DEPLOY_REGISTRY_PASSWORD` (GitLab Deploy Token `read_registry`)
 
-### 4. Zero-Downtime Rollout & Backup Otomatis
+### 5. Zero-Downtime Rollout & Backup Otomatis
 - Pipeline `.gitlab-ci.yml` menjalankan `code-analysis` (`prisma generate`, `tsc --noEmit`, `lint`, `build`) → `build-production-image` → `deploy_production` (menjalankan `deploy.sh` yang melakukan pull image, `npx prisma migrate deploy`, rolling update `app`, verifikasi `/api/health`, dan prune image lama).
 - Jika melakukan seed data awal pertama kali di produksi:
   ```bash

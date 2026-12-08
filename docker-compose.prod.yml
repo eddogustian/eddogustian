@@ -4,10 +4,7 @@ services:
   # Connects to shared PostgreSQL ("postgres") & Traefik via external "web" net
   # ===========================================================================
   app:
-    build:
-      context: .
-      dockerfile: Dockerfile
-    image: ${CI_REGISTRY_IMAGE:-eddogustian/hub}:${APP_IMAGE_TAG:-latest}
+    image: ${CI_REGISTRY_IMAGE:-kanandigital/eddogustian}:${APP_IMAGE_TAG:-prod}
     container_name: "${APP_NAME:-eddogustian}_app"
     restart: unless-stopped
     working_dir: /app
