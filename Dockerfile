@@ -25,7 +25,7 @@ ENV HOSTNAME="0.0.0.0"
 ENV NODE_PATH=/usr/local/lib/node_modules
 
 RUN apk add --no-cache wget \
-  && npm install -g prisma@^7.10.1 tsx@^4.23.15 \
+  && npm install -g prisma@^7.10.1 @prisma/adapter-pg@^7.10.1 tsx@^4.23.15 \
   && addgroup --system --gid 1001 nodejs \
   && adduser --system --uid 1001 nextjs
 
@@ -34,6 +34,7 @@ COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
 COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
 COPY --from=builder /app/prisma ./prisma
 COPY --from=builder /app/prisma.config.ts ./prisma.config.ts
+COPY --from=builder /app/src/data/fallback-portfolio.ts ./src/data/fallback-portfolio.ts
 
 USER nextjs
 EXPOSE 3000
