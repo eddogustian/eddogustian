@@ -10,12 +10,7 @@ import {
   Clock,
   Copy,
 } from "lucide-react";
-import {
-  GitHubIcon,
-  InstagramIcon,
-  LinkedInIcon,
-  XIcon,
-} from "@/components/icons/brand-icons";
+import { GitHubIcon } from "@/components/icons/brand-icons";
 import {
   CaseStudyDetailDrawer,
   ProductDetailDrawer,
@@ -23,6 +18,7 @@ import {
 import {
   ProductCard,
   SectionHeader,
+  SocialCardsGrid,
 } from "@/components/portfolio/editorial-primitives";
 import { Button } from "@/components/ui/button";
 import { localeHref, tLoc } from "@/lib/i18n-routes";
@@ -32,16 +28,6 @@ import type {
   Locale,
   ProductItemData,
 } from "@/types/portfolio";
-
-function SocialIcon({ platform }: { platform: string }) {
-  const key = platform.toLowerCase();
-  const cls = "w-4 h-4 text-zinc-600";
-  if (key.includes("github")) return <GitHubIcon className={cls} />;
-  if (key.includes("linkedin")) return <LinkedInIcon className={cls} />;
-  if (key === "x" || key.includes("twitter")) return <XIcon className={cls} />;
-  if (key.includes("instagram")) return <InstagramIcon className={cls} />;
-  return <ArrowUpRight className={cls} />;
-}
 
 export function HomeView({
   locale,
@@ -373,27 +359,7 @@ export function HomeView({
           locale={locale}
         />
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          {siteConfig.socials.map((soc) => (
-            <a
-              key={soc.platform}
-              href={soc.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-xl border border-[#E4E4E7] bg-white p-4 flex items-center justify-between gap-2 hover:border-zinc-300 transition-colors"
-            >
-              <div className="min-w-0">
-                <p className="text-xs font-bold text-zinc-950 truncate">
-                  {soc.platform}
-                </p>
-                <p className="font-mono text-[11px] text-zinc-500 truncate">
-                  {soc.handle}
-                </p>
-              </div>
-              <SocialIcon platform={soc.platform} />
-            </a>
-          ))}
-        </div>
+        <SocialCardsGrid socials={siteConfig.socials} />
 
         <div className="rounded-xl border border-[#E4E4E7] bg-white p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
           <div className="space-y-2 max-w-xl">

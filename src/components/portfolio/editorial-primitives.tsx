@@ -2,12 +2,14 @@
 
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { SocialBrandIcon } from "@/components/icons/brand-icons";
 import { Badge } from "@/components/ui/badge";
 import { localeHref, tLoc } from "@/lib/i18n-routes";
 import type {
   Locale,
   ProductItemData,
   SectionHeaderMeta,
+  SocialLinkItem,
 } from "@/types/portfolio";
 
 export function SectionHeader({
@@ -106,5 +108,45 @@ export function ProductCard({
         )}
       </div>
     </article>
+  );
+}
+
+export function SocialCardsGrid({ socials }: { socials: SocialLinkItem[] }) {
+  const gridCols =
+    socials.length === 5
+      ? "grid-cols-1 min-[440px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-5"
+      : socials.length === 4
+        ? "grid-cols-1 min-[440px]:grid-cols-2 sm:grid-cols-4"
+        : "grid-cols-1 min-[440px]:grid-cols-2 sm:grid-cols-3";
+
+  return (
+    <div className={`grid ${gridCols} gap-3`}>
+      {socials.map((soc, idx) => (
+        <a
+          key={`${soc.platform}-${idx}`}
+          href={soc.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group rounded-2xl border border-[#E4E4E7] bg-white/95 px-4 py-3.5 flex items-center gap-3.5 hover:border-zinc-300 hover:bg-white hover:shadow-[0_2px_10px_rgba(0,0,0,0.03)] transition-all"
+        >
+          <span className="shrink-0 flex items-center justify-center text-zinc-500 group-hover:text-zinc-900 transition-colors">
+            <SocialBrandIcon
+              platform={soc.platform}
+              url={soc.url}
+              size={20}
+              accent
+            />
+          </span>
+          <span className="min-w-0 flex flex-col gap-0.5">
+            <span className="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-zinc-400 leading-tight truncate">
+              {soc.platform}
+            </span>
+            <span className="text-[13.5px] font-medium text-zinc-700 group-hover:text-zinc-950 leading-snug truncate transition-colors">
+              {soc.handle}
+            </span>
+          </span>
+        </a>
+      ))}
+    </div>
   );
 }

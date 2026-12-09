@@ -3,28 +3,15 @@
 import * as React from "react";
 import { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
-import { ArrowUpRight, Check, Copy, Mail } from "lucide-react";
-import {
-  GitHubIcon,
-  InstagramIcon,
-  LinkedInIcon,
-  XIcon,
-} from "@/components/icons/brand-icons";
+import { Check, Copy, Mail } from "lucide-react";
 import { ContactIntakeForm } from "@/components/portfolio/contact-intake-form";
-import { SectionHeader } from "@/components/portfolio/editorial-primitives";
+import {
+  SectionHeader,
+  SocialCardsGrid,
+} from "@/components/portfolio/editorial-primitives";
 import { Button } from "@/components/ui/button";
 import { tLoc } from "@/lib/i18n-routes";
 import type { DynamicPortfolioPayload, Locale } from "@/types/portfolio";
-
-function SocialIcon({ platform }: { platform: string }) {
-  const key = platform.toLowerCase();
-  const cls = "w-4 h-4 text-zinc-600";
-  if (key.includes("github")) return <GitHubIcon className={cls} />;
-  if (key.includes("linkedin")) return <LinkedInIcon className={cls} />;
-  if (key === "x" || key.includes("twitter")) return <XIcon className={cls} />;
-  if (key.includes("instagram")) return <InstagramIcon className={cls} />;
-  return <ArrowUpRight className={cls} />;
-}
 
 function ContactPageInner({
   locale,
@@ -216,27 +203,7 @@ function ContactPageInner({
           locale={locale}
         />
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          {siteConfig.socials.map((soc) => (
-            <a
-              key={soc.platform}
-              href={soc.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-xl border border-[#E4E4E7] bg-white p-4 flex items-center justify-between gap-2 hover:border-zinc-300 transition-colors"
-            >
-              <div className="min-w-0">
-                <p className="text-xs font-bold text-zinc-950 truncate">
-                  {soc.platform}
-                </p>
-                <p className="font-mono text-[11px] text-zinc-500 truncate">
-                  {soc.handle}
-                </p>
-              </div>
-              <SocialIcon platform={soc.platform} />
-            </a>
-          ))}
-        </div>
+        <SocialCardsGrid socials={siteConfig.socials} />
       </section>
     </div>
   );

@@ -4,6 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { MessageSquare } from "lucide-react";
+import { SocialBrandIcon } from "@/components/icons/brand-icons";
 import { CommandPalette } from "@/components/portfolio/command-palette";
 import { ContactIntakeForm } from "@/components/portfolio/contact-intake-form";
 import {
@@ -190,23 +191,44 @@ export function SiteChrome({
 
       {/* Minimal Global Footer */}
       <footer className="w-full max-w-4xl mx-auto px-4 sm:px-6 pb-24">
-        <div className="pt-8 border-t border-zinc-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono text-xs text-zinc-500">
-          <p>{siteConfig.footerCopyright}</p>
-          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-            {siteConfig.footerLinks.map((fl, idx) => (
-              <React.Fragment key={idx}>
-                <Link
-                  href={localeHref(fl.href, locale)}
-                  className="hover:text-zinc-950 transition-colors"
+        <div className="pt-8 border-t border-zinc-200/80 flex flex-col md:flex-row items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-[0.08em] text-zinc-400">
+          <div>{siteConfig.footerCopyright}</div>
+
+          {siteConfig.socials.length > 0 && (
+            <div className="flex items-center gap-4">
+              {siteConfig.socials.map((soc, idx) => (
+                <a
+                  key={`${soc.platform}-${idx}`}
+                  href={soc.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={soc.platform}
+                  title={`${soc.platform} (${soc.handle})`}
+                  className="text-zinc-400 hover:text-zinc-950 transition-colors"
                 >
-                  {tLoc(fl.label, locale)}
-                </Link>
-                <span>·</span>
-              </React.Fragment>
+                  <SocialBrandIcon
+                    platform={soc.platform}
+                    url={soc.url}
+                    size={15}
+                  />
+                </a>
+              ))}
+            </div>
+          )}
+
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            {siteConfig.footerLinks.map((fl, idx) => (
+              <Link
+                key={idx}
+                href={localeHref(fl.href, locale)}
+                className="underline decoration-zinc-300 underline-offset-4 hover:text-zinc-950 hover:decoration-zinc-900 transition-colors"
+              >
+                {tLoc(fl.label, locale)}
+              </Link>
             ))}
-            <span>{siteConfig.releaseVersion}</span>
-            <span>·</span>
-            <span>{tLoc(siteConfig.locationText, locale)}</span>
+            <span>
+              {siteConfig.releaseVersion} · {tLoc(siteConfig.locationText, locale)}
+            </span>
           </div>
         </div>
       </footer>

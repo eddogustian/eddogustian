@@ -673,12 +673,35 @@ export function AdminSiteConfigTab({
         </div>
 
         <div className="space-y-2">
-          <label className="font-mono text-[11px] text-zinc-500">
-            Tautan Sosial Media
-          </label>
+          <div className="flex items-center justify-between">
+            <label className="font-mono text-[11px] text-zinc-500">
+              Tautan Sosial Media (Instagram, Threads, TikTok, X, GitHub, LinkedIn)
+            </label>
+            <Button
+              type="button"
+              variant="outline"
+              size="xs"
+              onClick={() =>
+                setCfg({
+                  ...cfg,
+                  socials: [
+                    ...cfg.socials,
+                    { platform: "", handle: "@", url: "https://" },
+                  ],
+                })
+              }
+            >
+              <Plus className="w-3 h-3" />
+              Sosial Media
+            </Button>
+          </div>
           {cfg.socials.map((soc, idx) => (
-            <div key={idx} className="grid grid-cols-3 gap-2">
+            <div
+              key={idx}
+              className="grid grid-cols-1 sm:grid-cols-[1fr_1fr_1.5fr_auto] gap-2 items-center"
+            >
               <Input
+                placeholder="Platform (mis. TikTok)"
                 value={soc.platform}
                 onChange={(e) => {
                   const next = [...cfg.socials];
@@ -688,6 +711,7 @@ export function AdminSiteConfigTab({
                 className="h-8 text-xs"
               />
               <Input
+                placeholder="@username"
                 value={soc.handle}
                 onChange={(e) => {
                   const next = [...cfg.socials];
@@ -697,6 +721,7 @@ export function AdminSiteConfigTab({
                 className="h-8 text-xs font-mono"
               />
               <Input
+                placeholder="https://..."
                 value={soc.url}
                 onChange={(e) => {
                   const next = [...cfg.socials];
@@ -705,6 +730,20 @@ export function AdminSiteConfigTab({
                 }}
                 className="h-8 text-xs"
               />
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon-sm"
+                onClick={() =>
+                  setCfg({
+                    ...cfg,
+                    socials: cfg.socials.filter((_, i) => i !== idx),
+                  })
+                }
+                aria-label={`Hapus ${soc.platform || "sosial media"}`}
+              >
+                <Trash2 className="w-3.5 h-3.5 text-red-600" />
+              </Button>
             </div>
           ))}
         </div>

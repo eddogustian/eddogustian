@@ -520,6 +520,26 @@ export const PORTFOLIO_DATA: {
     ],
     socials: [
       {
+        platform: "Instagram",
+        handle: "@eddogustian7",
+        url: "https://instagram.com/eddogustian7",
+      },
+      {
+        platform: "Threads",
+        handle: "@eddogustian7",
+        url: "https://www.threads.com/@eddogustian7",
+      },
+      {
+        platform: "TikTok",
+        handle: "@eddogustian7",
+        url: "https://www.tiktok.com/@eddogustian7",
+      },
+      {
+        platform: "X",
+        handle: "@eddogustian7",
+        url: "https://x.com/eddogustian7",
+      },
+      {
         platform: "GitHub",
         handle: "@eddogustian",
         url: "https://github.com/eddogustian",
@@ -528,16 +548,6 @@ export const PORTFOLIO_DATA: {
         platform: "LinkedIn",
         handle: "in/eddogustian7",
         url: "https://linkedin.com/in/eddogustian7",
-      },
-      {
-        platform: "X",
-        handle: "@eddogustian7",
-        url: "https://x.com/eddogustian7",
-      },
-      {
-        platform: "Instagram",
-        handle: "@eddogustian7",
-        url: "https://instagram.com/eddogustian7",
       },
     ],
     contactEmail: "hi@eddogustian.com",
