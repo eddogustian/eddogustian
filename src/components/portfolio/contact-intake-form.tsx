@@ -17,7 +17,7 @@ interface ContactIntakeFormProps {
   compact?: boolean;
 }
 
-const DEFAULT_PROD_API = "https://eddogustian.kanandigital.com/api/inquiries";
+const DEFAULT_PROD_API = "https://eddogustian.com/api/inquiries";
 
 export function ContactIntakeForm({
   locale,

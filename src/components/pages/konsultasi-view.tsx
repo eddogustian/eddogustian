@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, ClipboardCheck } from "lucide-react";
 import { SectionHeader } from "@/components/portfolio/editorial-primitives";
+import { HeroGridBackdrop } from "@/components/portfolio/hero-grid-backdrop";
 import { localeHref, tLoc } from "@/lib/i18n-routes";
 import type { DynamicPortfolioPayload, Locale } from "@/types/portfolio";
 
@@ -22,14 +23,15 @@ export function KonsultasiView({
   return (
     <div className="space-y-16">
       {/* Hero Konsultasi */}
-      <section className="space-y-5">
+      <section className="relative hero-grid-section space-y-5">
+        <HeroGridBackdrop />
         <p className="font-mono text-xs uppercase tracking-wider text-zinc-500">
           1-on-1 Advisory
         </p>
         <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-zinc-950">
           {tLoc(cp.heroTitle, locale)}
         </h1>
-        <p className="text-base sm:text-lg text-zinc-600 max-w-2xl leading-relaxed">
+        <p className="text-base sm:text-lg text-zinc-600 max-w-[65ch] leading-relaxed">
           {tLoc(cp.heroSubtitle, locale)}
         </p>
 
@@ -244,7 +246,7 @@ export function KonsultasiView({
           <h3 className="text-lg font-bold tracking-tight text-zinc-950">
             {tLoc(cp.bottomCtaTitle, locale)}
           </h3>
-          <p className="text-sm text-zinc-600">
+          <p className="text-sm text-zinc-600 max-w-[65ch]">
             {locale === "id"
               ? "Ceritakan konteks tim atau kendala teknis Anda — saya bantu rekomendasikan slot paling efisien."
               : "Share your team context or technical blocker — I'll recommend the most efficient slot."}

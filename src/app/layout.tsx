@@ -15,6 +15,12 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    (process.env.NEXT_PUBLIC_SITE_URL || "https://eddogustian.com").replace(
+      /\/+$/,
+      ""
+    )
+  ),
   title: "Eddo Gustian — Senior Software Engineer & IT Consultant",
   description:
     "Personal branding, studio consulting, AI engineering workflows, and production backend architecture by Eddo Gustian.",
@@ -28,9 +34,17 @@ export default function RootLayout({
   return (
     <html
       lang="id"
+      suppressHydrationWarning
       className={`${plusJakartaSans.variable} ${jetbrainsMono.variable} h-full antialiased scroll-smooth`}
     >
-      <body className="min-h-full flex flex-col bg-[#FAFAFA] text-[#09090B] font-sans selection:bg-zinc-900 selection:text-white">
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem("theme");if(t==="dark"){document.documentElement.classList.add("dark")}}catch(e){}})();`,
+          }}
+        />
+      </head>
+      <body className="min-h-full flex flex-col bg-background text-foreground font-sans selection:bg-zinc-900 selection:text-white dark:selection:bg-zinc-100 dark:selection:text-zinc-950">
         {children}
       </body>
     </html>

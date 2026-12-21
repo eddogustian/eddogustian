@@ -272,10 +272,10 @@ Daftarkan di **Settings → CI/CD → Variables**:
 ## 8. GitHub Pages Mirror (`https://eddogustian.github.io/eddogustian/`)
 
 Repository ini mendukung **dua target deployment dari satu codebase UI yang sama**:
-1. **Production Full-Stack VPS (`https://eddogustian.kanandigital.com`):** Next.js `standalone` + PostgreSQL + `/admin` CMS.
+1. **Production Full-Stack VPS (`https://eddogustian.com`):** Next.js `standalone` + PostgreSQL + `/admin` CMS.
 2. **GitHub Pages Static Mirror (`https://eddogustian.github.io/eddogustian/`):** Next.js `output: "export"` via [`.github/workflows/deploy-pages.yml`](file:///project/eddogustian/.github/workflows/deploy-pages.yml) dan [`scripts/build-gh-pages.mjs`](file:///project/eddogustian/scripts/build-gh-pages.mjs).
 
 ### Cara Kerja Mirror
 - Saat `npm run build:pages` dijalankan (oleh GitHub Actions pada setiap push ke `main` atau `master`), `actions/configure-pages@v5` mengisi `PAGES_BASE_PATH` secara otomatis, lalu [`next.config.ts`](file:///project/eddogustian/next.config.ts) beralih ke `output: "export"`, `trailingSlash: true`, `images: { unoptimized: true }` dan merender seluruh 14 rute publik (`/`, `/products`, `/konsultasi`, `/resume`, `/contact`, `/privacy`, `/terms`, `/en/*`) + `Eddo'sCV.pdf` + `.nojekyll` ke `./out`.
-- Form kontak pada GitHub Pages mengirim payload melalui endpoint CORS-enabled `POST https://eddogustian.kanandigital.com/api/inquiries` ([`src/app/api/inquiries/route.ts`](file:///project/eddogustian/src/app/api/inquiries/route.ts)) agar tetap masuk ke PostgreSQL & Resend VPS.
+- Form kontak pada GitHub Pages mengirim payload melalui endpoint CORS-enabled `POST https://eddogustian.com/api/inquiries` ([`src/app/api/inquiries/route.ts`](file:///project/eddogustian/src/app/api/inquiries/route.ts)) agar tetap masuk ke PostgreSQL & Resend VPS.
 - Aktifkan di GitHub: **Repository Settings → Pages → Build and deployment → Source: `GitHub Actions`**.

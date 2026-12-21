@@ -55,7 +55,7 @@ try {
       process.env.NEXT_PUBLIC_SITE_URL || "https://eddogustian.github.io",
     NEXT_PUBLIC_INQUIRY_API_URL:
       process.env.NEXT_PUBLIC_INQUIRY_API_URL ||
-      "https://eddogustian.kanandigital.com/api/inquiries",
+      "https://eddogustian.com/api/inquiries",
   };
 
   execSync("npx next typegen && npx next build", {

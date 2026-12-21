@@ -59,17 +59,17 @@
 > Looking for my interactive CV, case studies, products, or 1-on-1 architecture consultation?  
 > Everything is live and 100% CMS-driven:
 
-- **Production Hub (Full-Stack + CMS):** [eddogustian.kanandigital.com](https://eddogustian.kanandigital.com)
+- **Production Hub (Full-Stack + CMS):** [eddogustian.com](https://eddogustian.com)
 - **GitHub Pages Static Mirror:** [eddogustian.github.io/eddogustian](https://eddogustian.github.io/eddogustian/)
-- **Interactive Resume & PDF Download:** [View Resume](https://eddogustian.kanandigital.com/resume)
-- **Book a 1-on-1 Architecture Session:** [Consultation Slots](https://eddogustian.kanandigital.com/konsultasi)
+- **Interactive Resume & PDF Download:** [View Resume](https://eddogustian.com/resume)
+- **Book a 1-on-1 Architecture Session:** [Consultation Slots](https://eddogustian.com/konsultasi)
 - **Technical Architecture, Stack & Deployment Docs:** [Read `ARCHITECTURE.md` →](./ARCHITECTURE.md)
 
 ---
 
 ### 🌐 Find Me Around the Web
 
-[![Website](https://img.shields.io/badge/Website-eddogustian.kanandigital.com-0A66C2?style=for-the-badge&logo=googlechrome&logoColor=white)](https://eddogustian.kanandigital.com)
+[![Website](https://img.shields.io/badge/Website-eddogustian.com-0A66C2?style=for-the-badge&logo=googlechrome&logoColor=white)](https://eddogustian.com)
 [![GitHub](https://img.shields.io/badge/GitHub-@eddogustian-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/eddogustian)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-eddogustian7-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/eddogustian7)
 [![X / Twitter](https://img.shields.io/badge/Twitter-@eddogustian7-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/eddogustian7)

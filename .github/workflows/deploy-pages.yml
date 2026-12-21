@@ -44,7 +44,7 @@ jobs:
           PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
           NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
           NEXT_PUBLIC_SITE_URL: ${{ steps.pages.outputs.origin }}${{ steps.pages.outputs.base_path }}
-          NEXT_PUBLIC_INQUIRY_API_URL: https://eddogustian.kanandigital.com/api/inquiries
+          NEXT_PUBLIC_INQUIRY_API_URL: https://eddogustian.com/api/inquiries
         run: npm run build:pages
 
       - name: Upload GitHub Pages artifact

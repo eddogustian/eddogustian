@@ -227,3 +227,190 @@ export function SocialBrandIcon({
     </svg>
   );
 }
+
+export function LaravelIcon({ size = 21, className }: BrandIconProps) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      style={inlineSvgStyle}
+      className={className}
+      aria-hidden="true"
+    >
+      <path
+        d="M22.77 7.12a.45.45 0 0 0-.23-.39l-3.93-2.27a.46.46 0 0 0-.45 0l-3.93 2.27a.45.45 0 0 0-.23.39v4.29l-3.03 1.75V4.86a.45.45 0 0 0-.23-.39L6.81 2.2a.46.46 0 0 0-.45 0L2.43 4.47a.45.45 0 0 0-.23.39v9.06c0 .16.09.31.23.39l7.86 4.54c.14.08.31.08.45 0l7.86-4.54a.45.45 0 0 0 .23-.39v-4.29l3.71-2.14a.45.45 0 0 0 .23-.37Zm-4.38-1.74 3.03 1.75-3.03 1.75-3.03-1.75 3.03-1.75ZM6.59 3.11l3.03 1.75-3.03 1.75-3.03-1.75 3.03-1.75ZM3.1 5.64l3.04 1.75v7.5L3.1 13.14V5.64Zm3.94 9.77V7.91l3.03-1.75v7.5l-3.03 1.75Zm3.48 2.53-3.03-1.75 3.03-1.75 3.03 1.75-3.03 1.75Zm3.48-2.53-3.03-1.75 3.03-1.75v3.5Zm.9-4.02V7.91l3.04 1.75v3.5l-3.04-1.77Zm3.94 1.77v-3.5l3.03-1.75v3.5l-3.03 1.75Z"
+        fill="#FF2D20"
+      />
+    </svg>
+  );
+}
+
+export function NextJsIcon({ size = 21, className }: BrandIconProps) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      style={inlineSvgStyle}
+      className={className}
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="12" r="10.5" fill="#09090B" />
+      <path
+        d="M8.5 16.5V7.5L17.4 18.8"
+        stroke="#FFFFFF"
+        strokeWidth="1.65"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M15.5 7.5V13.2"
+        stroke="#FFFFFF"
+        strokeWidth="1.65"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+export function PostgreSqlIcon({ size = 21, className }: BrandIconProps) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      style={inlineSvgStyle}
+      className={className}
+      aria-hidden="true"
+    >
+      <path
+        d="M16.9 4.1c-1.4-.6-2.9-.7-4.3-.4-.9-.5-2.1-.7-3.4-.5-2.7.5-4.7 2.8-4.7 5.8 0 2.5 1.3 4.9 3.1 6.3.7.5 1.6.7 2.5.4v2.9c0 1.4 1.1 2.4 2.5 2.4 1.2 0 2.2-.8 2.4-2l.4-2.5c1.6-.4 2.9-1.5 3.5-3.1.9-2.2 1-4.8.4-6.9-.4-1.2-1.2-2-2.4-2.4Z"
+        fill="#336791"
+      />
+      <circle cx="10.2" cy="9.2" r="1.05" fill="#FFFFFF" />
+      <path
+        d="M13.3 12.2c.6 1.5.5 3.6.2 5.4-.1.7-.5 1.1-1.1 1.1-.6 0-.9-.4-.9-1.1v-3.8"
+        stroke="#FFFFFF"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+      />
+      <path
+        d="M16.4 6.8c1 .7 1.5 2.2 1.2 4-.2 1.2-.8 2.2-1.6 2.8"
+        stroke="#FFFFFF"
+        strokeWidth="1.3"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+export function DockerIcon({ size = 21, className }: BrandIconProps) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      style={inlineSvgStyle}
+      className={className}
+      aria-hidden="true"
+    >
+      <rect x="4.5" y="9.8" width="2.5" height="2.3" rx="0.35" fill="#2496ED" />
+      <rect x="7.6" y="9.8" width="2.5" height="2.3" rx="0.35" fill="#2496ED" />
+      <rect x="10.7" y="9.8" width="2.5" height="2.3" rx="0.35" fill="#2496ED" />
+      <rect x="13.8" y="9.8" width="2.5" height="2.3" rx="0.35" fill="#2496ED" />
+      <rect x="7.6" y="6.9" width="2.5" height="2.3" rx="0.35" fill="#2496ED" />
+      <rect x="10.7" y="6.9" width="2.5" height="2.3" rx="0.35" fill="#2496ED" />
+      <rect x="10.7" y="4" width="2.5" height="2.3" rx="0.35" fill="#2496ED" />
+      <path
+        d="M21.8 11.9c-.6-.4-1.9-.5-2.9-.3-.2-1-.9-1.8-1.6-2.2l-.3-.2-.2.3c-.4.6-.5 1.7-.3 2.5-.5.3-1.4.6-2.6.6H2.4l-.1.4c-.2 1.3 0 2.7.7 3.9 1 1.7 2.8 2.6 5.4 2.6 4.8 0 8.5-2.1 10.3-6.2.7 0 2.3 0 3.1-1.1l.2-.2-.2-.1Z"
+        fill="#2496ED"
+      />
+    </svg>
+  );
+}
+
+export function ClaudeIcon({ size = 21, className }: BrandIconProps) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      style={inlineSvgStyle}
+      className={className}
+      aria-hidden="true"
+    >
+      <path
+        d="M12 2.5v19M2.5 12h19M5.28 5.28l13.44 13.44M18.72 5.28 5.28 18.72M8.36 3.22l7.28 17.56M20.78 8.36 3.22 15.64M15.64 3.22 8.36 20.78M3.22 8.36l17.56 7.28"
+        stroke="#D97757"
+        strokeWidth="1.9"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+export function GitHubSolidIcon({ size = 21, className }: BrandIconProps) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="#09090B"
+      style={inlineSvgStyle}
+      className={className}
+      aria-hidden="true"
+    >
+      <path
+        fillRule="evenodd"
+        clipRule="evenodd"
+        d="M12 2C6.477 2 2 6.59 2 12.253c0 4.53 2.865 8.374 6.839 9.73.5.095.682-.222.682-.493 0-.243-.009-.888-.014-1.743-2.782.619-3.369-1.375-3.369-1.375-.454-1.184-1.11-1.5-1.11-1.5-.908-.636.069-.623.069-.623 1.003.073 1.531 1.057 1.531 1.057.892 1.568 2.341 1.115 2.91.853.092-.663.35-1.116.636-1.372-2.22-.26-4.555-1.139-4.555-5.068 0-1.12.389-2.035 1.029-2.752-.103-.26-.446-1.304.098-2.718 0 0 .84-.276 2.75 1.052A9.35 9.35 0 0 1 12 6.953a9.35 9.35 0 0 1 2.504.345c1.909-1.328 2.747-1.052 2.747-1.052.546 1.414.202 2.458.1 2.718.64.717 1.028 1.632 1.028 2.752 0 3.939-2.339 4.805-4.566 5.059.359.318.678.944.678 1.903 0 1.373-.012 2.481-.012 2.818 0 .274.18.594.688.492C19.138 20.623 22 16.782 22 12.253 22 6.59 17.523 2 12 2Z"
+      />
+    </svg>
+  );
+}
+
+export function TechStackIcon({
+  name,
+  size = 21,
+  className,
+}: {
+  name: string;
+  size?: number;
+  className?: string;
+}) {
+  const key = name.toLowerCase();
+
+  if (key.includes("laravel")) {
+    return <LaravelIcon size={size} className={className} />;
+  }
+  if (key.includes("next")) {
+    return <NextJsIcon size={size} className={className} />;
+  }
+  if (key.includes("postgres")) {
+    return <PostgreSqlIcon size={size} className={className} />;
+  }
+  if (key.includes("docker") || key.includes("nginx")) {
+    return <DockerIcon size={size} className={className} />;
+  }
+  if (key.includes("claude") || key.includes("ai") || key.includes("agent")) {
+    return <ClaudeIcon size={size} className={className} />;
+  }
+  if (key.includes("github") || key.includes("git")) {
+    return <GitHubSolidIcon size={size} className={className} />;
+  }
+
+  return (
+    <span
+      className={`inline-flex items-center justify-center rounded border border-zinc-200 bg-zinc-50 px-1 font-mono text-[10px] font-semibold text-zinc-700 ${className ?? ""}`}
+      style={{ height: size }}
+    >
+      {name.slice(0, 2).toUpperCase()}
+    </span>
+  );
+}

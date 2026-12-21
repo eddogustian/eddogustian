@@ -20,15 +20,17 @@ export function SectionHeader({
   locale: Locale;
 }) {
   return (
-    <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 pb-3 border-b border-zinc-200/80">
-      <span className="font-mono text-xs font-semibold text-zinc-400">
-        {meta.number}
-      </span>
-      <h2 className="text-lg sm:text-xl font-bold tracking-tight text-zinc-950">
-        {tLoc(meta.title, locale)}
-      </h2>
-      <span className="font-mono text-xs italic text-zinc-500">
-        — {tLoc(meta.subtitle, locale)}
+    <div className="flex items-baseline justify-between gap-4 border-b border-border pb-3 mb-6">
+      <div className="flex items-baseline gap-2.5 min-w-0">
+        <span className="font-mono text-xs font-medium text-zinc-400 shrink-0">
+          {meta.number}
+        </span>
+        <h2 className="text-xl font-semibold tracking-tight text-zinc-950">
+          {tLoc(meta.title, locale)}
+        </h2>
+      </div>
+      <span className="font-mono text-xs text-zinc-400 shrink-0 text-right">
+        {tLoc(meta.subtitle, locale)}
       </span>
     </div>
   );

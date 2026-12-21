@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { HeroGridBackdrop } from "@/components/portfolio/hero-grid-backdrop";
 import { localeHref, tLoc } from "@/lib/i18n-routes";
 import type { LegalDocumentContent, Locale } from "@/types/portfolio";
 
@@ -23,8 +24,9 @@ export function LegalView({
         : "Read Privacy Policy";
 
   return (
-    <div className="space-y-12 max-w-3xl">
-      <section className="space-y-4">
+    <div className="space-y-12">
+      <section className="relative hero-grid-section space-y-4">
+        <HeroGridBackdrop />
         <p className="font-mono text-xs uppercase tracking-wider text-zinc-500">
           {tLoc(doc.eyebrow, locale)}
         </p>
@@ -34,7 +36,7 @@ export function LegalView({
         <p className="font-mono text-xs text-zinc-500">
           {tLoc(doc.updatedAt, locale)}
         </p>
-        <p className="text-base text-zinc-600 leading-relaxed pt-1">
+        <p className="text-base text-zinc-600 leading-relaxed pt-1 max-w-[65ch]">
           {tLoc(doc.intro, locale)}
         </p>
       </section>
@@ -50,7 +52,7 @@ export function LegalView({
                 {tLoc(sec.title, locale)}
               </h2>
             </div>
-            <p className="text-sm text-zinc-600 leading-relaxed pl-7">
+            <p className="text-sm text-zinc-600 leading-relaxed ml-7 max-w-[65ch]">
               {tLoc(sec.body, locale)}
             </p>
           </div>

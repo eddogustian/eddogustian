@@ -9,6 +9,7 @@ import {
   SectionHeader,
   SocialCardsGrid,
 } from "@/components/portfolio/editorial-primitives";
+import { HeroGridBackdrop } from "@/components/portfolio/hero-grid-backdrop";
 import { Button } from "@/components/ui/button";
 import { tLoc } from "@/lib/i18n-routes";
 import type { DynamicPortfolioPayload, Locale } from "@/types/portfolio";
@@ -57,7 +58,8 @@ function ContactPageInner({
   return (
     <div className="space-y-16">
       {/* Hero Kontak */}
-      <section className="space-y-4">
+      <section className="relative hero-grid-section space-y-4">
+        <HeroGridBackdrop />
         <p className="font-mono text-xs uppercase tracking-wider text-zinc-500">
           {locale === "id"
             ? "proyek · konsultasi · lainnya"
@@ -68,7 +70,7 @@ function ContactPageInner({
             ? "Contact · Hubungi saya."
             : "Contact · Get in touch."}
         </h1>
-        <p className="text-base text-zinc-600 max-w-2xl leading-relaxed">
+        <p className="text-base text-zinc-600 max-w-[65ch] leading-relaxed">
           {tLoc(siteConfig.collaborationDesc, locale)}
         </p>
       </section>

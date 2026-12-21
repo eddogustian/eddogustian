@@ -266,7 +266,7 @@ export function CaseStudyDetailDrawer({
                     {block.label}
                   </h4>
                 </div>
-                <p className="text-sm text-zinc-700 leading-relaxed">
+                <p className="max-w-[65ch] text-sm text-zinc-700 leading-relaxed">
                   {block.text}
                 </p>
               </div>

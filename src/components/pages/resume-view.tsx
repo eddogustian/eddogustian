@@ -3,6 +3,7 @@
 import * as React from "react";
 import { ArrowUpRight, ChevronDown, ChevronUp, Download } from "lucide-react";
 import { SectionHeader } from "@/components/portfolio/editorial-primitives";
+import { HeroGridBackdrop } from "@/components/portfolio/hero-grid-backdrop";
 import { Button } from "@/components/ui/button";
 import { tLoc } from "@/lib/i18n-routes";
 import type { DynamicPortfolioPayload, Locale } from "@/types/portfolio";
@@ -25,7 +26,8 @@ export function ResumeView({
   return (
     <div className="space-y-16">
       {/* Hero Resume */}
-      <section className="space-y-5">
+      <section className="relative hero-grid-section space-y-5">
+        <HeroGridBackdrop />
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
           <div className="space-y-3">
             <p className="font-mono text-xs uppercase tracking-wider text-zinc-500">
@@ -34,7 +36,7 @@ export function ResumeView({
             <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-zinc-950">
               Resume {siteConfig.brandName}.
             </h1>
-            <p className="text-base text-zinc-600 max-w-2xl leading-relaxed">
+            <p className="text-base text-zinc-600 max-w-[65ch] leading-relaxed">
               {tLoc(siteConfig.bio, locale)}
             </p>
           </div>
@@ -70,7 +72,7 @@ export function ResumeView({
           </a>
           <span className="rounded-md border border-zinc-200 bg-white px-3 py-1.5 font-mono text-xs text-zinc-700">
             <span className="text-zinc-400 mr-1.5">SITE:</span>
-            eddogustian.kanandigital.com
+            eddogustian.com
           </span>
         </div>
       </section>
@@ -85,7 +87,7 @@ export function ResumeView({
           }}
           locale={locale}
         />
-        <p className="text-[15px] sm:text-base text-zinc-700 leading-relaxed max-w-3xl">
+        <p className="text-[15px] sm:text-base text-zinc-700 leading-relaxed max-w-[65ch]">
           {tLoc(siteConfig.resumeSummary, locale)}
         </p>
       </section>
@@ -168,7 +170,7 @@ export function ResumeView({
                 </div>
               </div>
 
-              <p className="text-sm text-zinc-600 leading-relaxed">
+              <p className="max-w-[65ch] text-sm text-zinc-600 leading-relaxed">
                 {tLoc(exp.description, locale)}
               </p>
 

@@ -26,7 +26,7 @@ services:
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=web"
-      - "traefik.http.routers.${APP_NAME:-eddogustian}.rule=Host(`${APP_DOMAIN:-eddogustian.kanandigital.com}`)"
+      - "traefik.http.routers.${APP_NAME:-eddogustian}.rule=Host(`${APP_DOMAIN:-eddogustian.com}`)"
       - "traefik.http.routers.${APP_NAME:-eddogustian}.entrypoints=websecure"
       - "traefik.http.routers.${APP_NAME:-eddogustian}.tls.certresolver=le"
       - "traefik.http.services.${APP_NAME:-eddogustian}.loadbalancer.server.port=3000"

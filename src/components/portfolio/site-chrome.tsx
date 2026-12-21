@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { MessageSquare } from "lucide-react";
+import { ArrowRight, MessageSquare } from "lucide-react";
 import { SocialBrandIcon } from "@/components/icons/brand-icons";
 import { CommandPalette } from "@/components/portfolio/command-palette";
 import { ContactIntakeForm } from "@/components/portfolio/contact-intake-form";
@@ -78,54 +78,59 @@ export function SiteChrome({
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAFAFA] text-[#09090B]">
-      {/* Sticky Global Navbar */}
-      <header className="sticky top-0 z-40 border-b border-zinc-200/80 bg-[#FAFAFA]/85 backdrop-blur-md">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
-          <Link
-            href={localeHref("/", locale)}
-            className="text-sm font-bold tracking-tight text-zinc-950 whitespace-nowrap"
-          >
-            {siteConfig.brandName}
-          </Link>
+    <div className="min-h-screen flex flex-col bg-background text-foreground overflow-x-clip">
+      <div className="rc-page flex-1 flex flex-col">
+        {/* Global Navbar */}
+        <nav className="rc-nav">
+          <div className="flex items-center gap-6 min-w-0">
+            <Link
+              href={localeHref("/", locale)}
+              className="text-sm font-bold tracking-tight text-foreground whitespace-nowrap shrink-0"
+            >
+              {siteConfig.brandName}
+            </Link>
 
-          <nav className="hidden md:flex items-center gap-6">
-            {siteConfig.navLinks.map((nav) => {
-              const target = localeHref(nav.href, locale);
-              const active = isActiveNav(nav.href);
-              return (
-                <Link
-                  key={nav.id}
-                  href={target}
-                  className={`font-mono text-xs transition-colors ${
-                    active
-                      ? "text-zinc-950 font-semibold underline underline-offset-4"
-                      : "text-zinc-600 hover:text-zinc-950"
-                  }`}
-                >
-                  {tLoc(nav.label, locale)}
-                </Link>
-              );
-            })}
-          </nav>
+            <div className="hidden md:flex items-center gap-6">
+              {siteConfig.navLinks.map((nav) => {
+                const target = localeHref(nav.href, locale);
+                const active = isActiveNav(nav.href);
+                return (
+                  <Link
+                    key={nav.id}
+                    href={target}
+                    className={`font-mono text-xs transition-colors whitespace-nowrap ${
+                      active
+                        ? "text-foreground font-semibold underline underline-offset-4"
+                        : "text-muted-foreground hover:text-foreground"
+                    }`}
+                  >
+                    {tLoc(nav.label, locale)}
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
-              onClick={() => setCmdOpen(true)}
+              onClick={() => {
+                setQuickModalOpen(false);
+                setCmdOpen(true);
+              }}
               aria-label="Command Palette"
-              className="inline-flex items-center gap-1.5 rounded-md border border-zinc-200 bg-white px-2.5 py-1 text-xs text-zinc-600 hover:border-zinc-300 hover:text-zinc-950 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card/90 px-2.5 py-1 text-xs text-muted-foreground hover:border-zinc-400 hover:text-foreground transition-colors cursor-pointer"
             >
               <span className="hidden sm:inline font-mono text-[11px]">
                 {locale === "id" ? "Cari" : "Search"}
               </span>
-              <kbd className="font-mono text-[10px] font-medium text-zinc-700 bg-zinc-100 border border-zinc-200 rounded px-1 py-0.5">
+              <kbd className="font-mono text-[10px] font-medium text-foreground bg-muted border border-border rounded px-1.5 py-0.5">
                 Ctrl K
               </kbd>
             </button>
 
             <div
-              className="inline-flex items-center rounded-full border border-zinc-200 bg-white p-0.5"
+              className="inline-flex items-center rounded-full border border-border bg-card/90 p-0.5"
               role="group"
               aria-label="Language switcher"
             >
@@ -134,8 +139,8 @@ export function SiteChrome({
                 onClick={() => handleSwitchLocale("id")}
                 className={`px-2 py-0.5 rounded-full font-mono text-[11px] font-medium transition-colors cursor-pointer ${
                   locale === "id"
-                    ? "bg-zinc-950 text-white"
-                    : "text-zinc-500 hover:text-zinc-950"
+                    ? "bg-primary text-primary-foreground"
+                    : "text-muted-foreground hover:text-foreground"
                 }`}
               >
                 ID
@@ -145,8 +150,8 @@ export function SiteChrome({
                 onClick={() => handleSwitchLocale("en")}
                 className={`px-2 py-0.5 rounded-full font-mono text-[11px] font-medium transition-colors cursor-pointer ${
                   locale === "en"
-                    ? "bg-zinc-950 text-white"
-                    : "text-zinc-500 hover:text-zinc-950"
+                    ? "bg-primary text-primary-foreground"
+                    : "text-muted-foreground hover:text-foreground"
                 }`}
               >
                 EN
@@ -155,89 +160,91 @@ export function SiteChrome({
 
             <Link
               href={localeHref("/contact", locale)}
-              className="inline-flex items-center justify-center rounded-md bg-zinc-950 text-white hover:bg-zinc-800 h-7 px-3 text-xs font-medium transition-colors"
+              className="inline-flex items-center justify-center gap-1.5 rounded-full bg-primary text-primary-foreground hover:opacity-90 h-8 px-3.5 text-xs font-medium transition-opacity whitespace-nowrap"
             >
-              {locale === "id" ? "kontak" : "contact"}
+              <span>{locale === "id" ? "kontak" : "contact"}</span>
+              <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
-        </div>
 
-        {/* Mobile sub-nav for multi-page links */}
-        <div className="md:hidden border-t border-zinc-200/60 px-4 py-2 flex items-center justify-center gap-5 overflow-x-auto">
-          {siteConfig.navLinks.map((nav) => {
-            const target = localeHref(nav.href, locale);
-            const active = isActiveNav(nav.href);
-            return (
-              <Link
-                key={nav.id}
-                href={target}
-                className={`font-mono text-xs whitespace-nowrap ${
-                  active
-                    ? "text-zinc-950 font-semibold underline underline-offset-4"
-                    : "text-zinc-500 hover:text-zinc-950"
-                }`}
-              >
-                {tLoc(nav.label, locale)}
-              </Link>
-            );
-          })}
-        </div>
-      </header>
-
-      {/* Main Content */}
-      <main className="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 pt-12 sm:pt-16 pb-20">
-        {children}
-      </main>
-
-      {/* Minimal Global Footer */}
-      <footer className="w-full max-w-4xl mx-auto px-4 sm:px-6 pb-24">
-        <div className="pt-8 border-t border-zinc-200/80 flex flex-col md:flex-row items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-[0.08em] text-zinc-400">
-          <div>{siteConfig.footerCopyright}</div>
-
-          {siteConfig.socials.length > 0 && (
-            <div className="flex items-center gap-4">
-              {siteConfig.socials.map((soc, idx) => (
-                <a
-                  key={`${soc.platform}-${idx}`}
-                  href={soc.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={soc.platform}
-                  title={`${soc.platform} (${soc.handle})`}
-                  className="text-zinc-400 hover:text-zinc-950 transition-colors"
+          {/* Mobile sub-nav for multi-page links */}
+          <div className="w-full flex items-center gap-5 pt-2 border-t border-border/60 overflow-x-auto md:hidden">
+            {siteConfig.navLinks.map((nav) => {
+              const target = localeHref(nav.href, locale);
+              const active = isActiveNav(nav.href);
+              return (
+                <Link
+                  key={nav.id}
+                  href={target}
+                  className={`font-mono text-xs whitespace-nowrap ${
+                    active
+                      ? "text-foreground font-semibold underline underline-offset-4"
+                      : "text-muted-foreground hover:text-foreground"
+                  }`}
                 >
-                  <SocialBrandIcon
-                    platform={soc.platform}
-                    url={soc.url}
-                    size={15}
-                  />
-                </a>
-              ))}
-            </div>
-          )}
-
-          <div className="flex flex-wrap items-center justify-center gap-3">
-            {siteConfig.footerLinks.map((fl, idx) => (
-              <Link
-                key={idx}
-                href={localeHref(fl.href, locale)}
-                className="underline decoration-zinc-300 underline-offset-4 hover:text-zinc-950 hover:decoration-zinc-900 transition-colors"
-              >
-                {tLoc(fl.label, locale)}
-              </Link>
-            ))}
-            <span>
-              {siteConfig.releaseVersion} · {tLoc(siteConfig.locationText, locale)}
-            </span>
+                  {tLoc(nav.label, locale)}
+                </Link>
+              );
+            })}
           </div>
-        </div>
-      </footer>
+        </nav>
 
-      {/* Floating Quick-Action Pill */}
+        {/* Main Content */}
+        <main className="flex-1 w-full">{children}</main>
+
+        {/* Minimal Global Footer */}
+        <footer className="w-full mt-20">
+          <div className="pt-8 border-t border-border/80 flex flex-col md:flex-row items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-[0.08em] text-muted-foreground">
+            <div>{siteConfig.footerCopyright}</div>
+
+            {siteConfig.socials.length > 0 && (
+              <div className="flex items-center gap-4">
+                {siteConfig.socials.map((soc, idx) => (
+                  <a
+                    key={`${soc.platform}-${idx}`}
+                    href={soc.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={soc.platform}
+                    title={`${soc.platform} (${soc.handle})`}
+                    className="text-muted-foreground hover:text-foreground transition-colors"
+                  >
+                    <SocialBrandIcon
+                      platform={soc.platform}
+                      url={soc.url}
+                      size={15}
+                    />
+                  </a>
+                ))}
+              </div>
+            )}
+
+            <div className="flex flex-wrap items-center justify-center gap-3">
+              {siteConfig.footerLinks.map((fl, idx) => (
+                <Link
+                  key={idx}
+                  href={localeHref(fl.href, locale)}
+                  className="underline decoration-zinc-300 underline-offset-4 hover:text-foreground hover:decoration-foreground transition-colors"
+                >
+                  {tLoc(fl.label, locale)}
+                </Link>
+              ))}
+              <span>
+                {siteConfig.releaseVersion} · {tLoc(siteConfig.locationText, locale)}
+              </span>
+            </div>
+          </div>
+        </footer>
+      </div>
+
+      {/* Floating Quick-Action Pill (z-[60] stays crisp & clickable above Spotlight search z-50) */}
       <button
         type="button"
-        onClick={() => setQuickModalOpen(true)}
-        className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 rounded-full border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-xs font-medium text-white shadow-lg hover:bg-zinc-800 transition-all cursor-pointer"
+        onClick={() => {
+          setCmdOpen(false);
+          setQuickModalOpen(true);
+        }}
+        className="fixed bottom-5 right-5 z-[60] inline-flex items-center gap-2 rounded-full border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-xs font-medium text-white shadow-lg hover:bg-zinc-800 transition-all cursor-pointer"
       >
         <span className="h-2 w-2 rounded-full bg-[#10B981]" />
         <MessageSquare className="w-3.5 h-3.5" />
@@ -295,7 +302,10 @@ export function SiteChrome({
       {/* Ctrl+K Command Palette */}
       <CommandPalette
         open={cmdOpen}
-        onOpenChange={setCmdOpen}
+        onOpenChange={(next) => {
+          if (next) setQuickModalOpen(false);
+          setCmdOpen(next);
+        }}
         locale={locale}
         siteConfig={siteConfig}
         products={products}

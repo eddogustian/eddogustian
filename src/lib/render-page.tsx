@@ -35,7 +35,9 @@ export async function buildPageMetadata(
 ): Promise<Metadata> {
   const data = await getDynamicPortfolioData(locale);
   const { siteConfig } = data;
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+  const siteUrl = (
+    process.env.NEXT_PUBLIC_SITE_URL || "https://eddogustian.com"
+  ).replace(/\/+$/, "");
   const basePath = PATH_MAP[kind];
 
   const titles: Record<PageKind, { id: string; en: string }> = {
@@ -112,7 +114,9 @@ export async function buildPageMetadata(
 export async function renderPortfolioPage(kind: PageKind, locale: Locale) {
   const data = await getDynamicPortfolioData(locale);
   const { siteConfig } = data;
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+  const siteUrl = (
+    process.env.NEXT_PUBLIC_SITE_URL || "https://eddogustian.com"
+  ).replace(/\/+$/, "");
 
   const personJsonLd =
     kind === "home"

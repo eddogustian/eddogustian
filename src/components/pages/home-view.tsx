@@ -10,7 +10,7 @@ import {
   Clock,
   Copy,
 } from "lucide-react";
-import { GitHubIcon } from "@/components/icons/brand-icons";
+import { GitHubIcon, TechStackIcon } from "@/components/icons/brand-icons";
 import {
   CaseStudyDetailDrawer,
   ProductDetailDrawer,
@@ -20,6 +20,7 @@ import {
   SectionHeader,
   SocialCardsGrid,
 } from "@/components/portfolio/editorial-primitives";
+import { HeroGridBackdrop } from "@/components/portfolio/hero-grid-backdrop";
 import { Button } from "@/components/ui/button";
 import { localeHref, tLoc } from "@/lib/i18n-routes";
 import type {
@@ -28,6 +29,12 @@ import type {
   Locale,
   ProductItemData,
 } from "@/types/portfolio";
+
+function splitMetricValue(raw: string): { main: string; unit: string } {
+  const match = raw.trim().match(/^(\d+(?:[.,]\d+)?)(.*)$/);
+  if (!match) return { main: raw, unit: "" };
+  return { main: match[1], unit: match[2].trim() };
+}
 
 export function HomeView({
   locale,
@@ -44,6 +51,11 @@ export function HomeView({
   const [activeCaseStudy, setActiveCaseStudy] =
     React.useState<CaseStudyData | null>(null);
   const [emailCopied, setEmailCopied] = React.useState(false);
+  const [portraitError, setPortraitError] = React.useState(false);
+
+  const portraitSrc = `${process.env.NEXT_PUBLIC_BASE_PATH || ""}/images/eddo-portrait.jpg`;
+  const lastNameBase = siteConfig.heroLastName.replace(/\.+$/, "");
+  const snapshotMetrics = siteConfig.metrics.slice(0, 3);
 
   const featuredProducts = React.useMemo(() => {
     const featured = products.filter((p) => p.isFeatured);
@@ -58,77 +70,108 @@ export function HomeView({
 
   return (
     <div className="space-y-20">
-      {/* Hero Section */}
-      <section className="space-y-8">
-        <div className="space-y-4">
-          <div className="flex flex-wrap items-center gap-3">
-            {siteConfig.isAvailable && (
-              <span className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50/80 px-3 py-1 font-mono text-[11px] text-emerald-800">
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#10B981] opacity-75" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#10B981]" />
-                </span>
-                {tLoc(siteConfig.availabilityText, locale)}
-              </span>
-            )}
-            <span className="font-mono text-xs text-zinc-500">
+      {/* Hero / Masthead + 4-Column Snapshot Bar */}
+      <section className="relative hero-grid-section">
+        <HeroGridBackdrop />
+
+        {/* 2-Column Asymmetric Masthead */}
+        <div className="rc-masthead">
+          <div className="space-y-4">
+            <p className="font-mono text-xs tracking-widest uppercase text-muted-foreground">
               {tLoc(siteConfig.role, locale)}
-            </span>
-          </div>
+            </p>
 
-          <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight leading-[1.05]">
-            <span className="text-zinc-950">{siteConfig.heroFirstName} </span>
-            <span className="text-zinc-400">{siteConfig.heroLastName}</span>
-          </h1>
-
-          <p className="text-base sm:text-lg text-zinc-600 max-w-2xl leading-relaxed">
-            {tLoc(siteConfig.bio, locale)}
-          </p>
-        </div>
-
-        {/* 3-Column Bento Metrics */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          {siteConfig.metrics.map((metric, idx) => (
-            <div
-              key={idx}
-              className="rounded-xl border border-[#E4E4E7] bg-white p-5 space-y-1.5"
-            >
-              <p className="font-mono text-xs text-zinc-500">
-                {tLoc(metric.label, locale)}
-              </p>
-              <p className="text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-950">
-                {metric.value}
-              </p>
-              <p className="text-xs text-zinc-500">
-                {tLoc(metric.subtext, locale)}
-              </p>
-            </div>
-          ))}
-        </div>
-
-        {/* Inline Stack & Domain Strip */}
-        <div className="space-y-2.5 pt-1">
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="font-mono text-xs text-zinc-500 mr-1">Stack:</span>
-            {siteConfig.coreStack.map((item) => (
-              <span
-                key={item}
-                className="inline-flex items-center rounded-md border border-zinc-200 bg-white px-2.5 py-0.5 font-mono text-xs text-zinc-700"
-              >
-                {item}
+            <h1 className="text-5xl md:text-[64px] font-bold leading-[1.02] tracking-[-0.035em] text-foreground">
+              <span className="block">{siteConfig.heroFirstName}</span>
+              <span className="block">
+                {lastNameBase}
+                <span className="text-[#10B981]">.</span>
               </span>
-            ))}
+            </h1>
+
+            <p className="max-w-[58ch] text-[15px] leading-relaxed text-muted-foreground">
+              {tLoc(siteConfig.bio, locale)}
+            </p>
           </div>
-          <p className="font-mono text-xs text-zinc-500">
-            {siteConfig.domains.map((d) => tLoc(d, locale)).join(" · ")}
-          </p>
+
+          {portraitError ? (
+            <div
+              aria-label={siteConfig.brandName}
+              className="rc-portrait bg-muted border border-border flex flex-col items-center justify-center text-zinc-400 select-none"
+            >
+              <span className="text-3xl font-bold tracking-tight text-zinc-500">
+                {siteConfig.heroFirstName.slice(0, 1)}
+                {lastNameBase.slice(0, 1)}
+              </span>
+              <span className="mt-1 font-mono text-[10px] uppercase tracking-widest text-zinc-400">
+                Portrait
+              </span>
+            </div>
+          ) : (
+            /* eslint-disable-next-line @next/next/no-img-element */
+            <img
+              src={portraitSrc}
+              alt={siteConfig.brandName}
+              width={200}
+              height={200}
+              onError={() => setPortraitError(true)}
+              className="rc-portrait bg-muted border border-border/80"
+            />
+          )}
+        </div>
+
+        {/* 4-Column Inline Snapshot / Stats Bar */}
+        <div className="rc-snapshot">
+          {snapshotMetrics.map((metric, idx) => {
+            const { main, unit } = splitMetricValue(metric.value);
+
+            return (
+              <div key={idx}>
+                <p className="font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-muted-foreground">
+                  {tLoc(metric.label, locale)}
+                </p>
+                <p className="mt-1.5 flex items-baseline gap-1 text-[28px] sm:text-[30px] font-bold tracking-tight leading-none text-foreground">
+                  <span>{main}</span>
+                  {unit && (
+                    <span className="font-mono text-xs font-medium text-muted-foreground">
+                      {unit}
+                    </span>
+                  )}
+                </p>
+                <p className="mt-2 text-xs text-muted-foreground leading-snug">
+                  {tLoc(metric.subtext, locale)}
+                </p>
+              </div>
+            );
+          })}
+
+          {/* Column 4: Stack Icons */}
+          <div>
+            <p className="font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-muted-foreground">
+              STACK
+            </p>
+            <div className="mt-1.5 flex flex-wrap items-center gap-2 min-h-[30px]">
+              {siteConfig.coreStack.slice(0, 6).map((item) => (
+                <span
+                  key={item}
+                  title={item}
+                  className="inline-flex items-center justify-center transition-transform hover:scale-110"
+                >
+                  <TechStackIcon name={item} size={20} />
+                </span>
+              ))}
+            </div>
+            <p className="mt-2 text-xs text-muted-foreground leading-snug">
+              {siteConfig.domains.map((d) => tLoc(d, locale)).join(" · ")}
+            </p>
+          </div>
         </div>
       </section>
 
       {/* 01 - Intro */}
-      <section className="space-y-6">
+      <section>
         <SectionHeader meta={siteConfig.sectionHeaders.intro} locale={locale} />
-        <div className="space-y-4 text-[15px] sm:text-base leading-relaxed text-zinc-700 max-w-3xl">
+        <div className="max-w-[65ch] space-y-4 text-[15px] leading-[1.7] text-zinc-700">
           {siteConfig.introParagraphs.map((para, idx) => (
             <p key={idx}>{tLoc(para, locale)}</p>
           ))}
@@ -136,15 +179,11 @@ export function HomeView({
       </section>
 
       {/* 02 - Featured Services & Products */}
-      <section className="space-y-6">
-        <div className="flex items-end justify-between gap-4 flex-wrap">
-          <div className="flex-1 min-w-60">
-            <SectionHeader
-              meta={siteConfig.sectionHeaders.featuredProducts}
-              locale={locale}
-            />
-          </div>
-        </div>
+      <section>
+        <SectionHeader
+          meta={siteConfig.sectionHeaders.featuredProducts}
+          locale={locale}
+        />
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {featuredProducts.map((item) => (
@@ -157,7 +196,7 @@ export function HomeView({
           ))}
         </div>
 
-        <div className="flex justify-end">
+        <div className="mt-5 flex justify-end">
           <Link
             href={localeHref("/products", locale)}
             className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-zinc-950 hover:text-zinc-600 transition-colors"
@@ -189,7 +228,7 @@ export function HomeView({
                   <h3 className="text-base font-bold tracking-tight text-zinc-950 leading-snug">
                     {tLoc(cs.title, locale)}
                   </h3>
-                  <p className="text-sm text-zinc-600 leading-relaxed">
+                  <p className="max-w-[65ch] text-sm text-zinc-600 leading-relaxed">
                     {tLoc(cs.summary, locale)}
                   </p>
                   {cs.metrics.length > 0 && (
@@ -246,7 +285,7 @@ export function HomeView({
 
         <div className="rounded-xl border border-[#E4E4E7] bg-white p-6 sm:p-7 space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="space-y-2 max-w-2xl">
+            <div className="space-y-2 max-w-[65ch]">
               <h3 className="text-lg font-bold tracking-tight text-zinc-950">
                 {tLoc(siteConfig.consultationPageContent.heroTitle, locale)}
               </h3>
@@ -310,7 +349,7 @@ export function HomeView({
           locale={locale}
         />
         <div className="rounded-xl border border-[#E4E4E7] bg-white p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-          <div className="space-y-2.5 max-w-xl">
+          <div className="space-y-2.5 max-w-[65ch]">
             <h3 className="text-base font-bold tracking-tight text-zinc-950">
               {tLoc(siteConfig.openSourceData.title, locale)}
             </h3>
@@ -362,7 +401,7 @@ export function HomeView({
         <SocialCardsGrid socials={siteConfig.socials} />
 
         <div className="rounded-xl border border-[#E4E4E7] bg-white p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-          <div className="space-y-2 max-w-xl">
+          <div className="space-y-2 max-w-2xl">
             <div className="flex flex-wrap items-center gap-2.5">
               <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-950">
                 {tLoc(siteConfig.collaborationTitle, locale)}
@@ -372,7 +411,7 @@ export function HomeView({
                 {tLoc(siteConfig.responseTimeBadge, locale)}
               </span>
             </div>
-            <p className="text-sm text-zinc-600 leading-relaxed">
+            <p className="max-w-[65ch] text-sm text-zinc-600 leading-relaxed">
               {tLoc(siteConfig.collaborationDesc, locale)}
             </p>
             <p className="font-mono text-xs text-zinc-900 pt-1">

@@ -6,7 +6,8 @@ import { prisma } from "@/lib/prisma";
 
 const ALLOWED_ORIGINS = new Set([
   "https://eddogustian.github.io",
-  "https://eddogustian.kanandigital.com",
+  "https://eddogustian.com",
+  "https://www.eddogustian.com",
   "http://localhost:3000",
 ]);
 
